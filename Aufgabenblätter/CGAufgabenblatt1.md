@@ -1,4 +1,4 @@
-# Computergrafik - Aufgabenblatt 1 - WiSe 2023/24
+# Computergrafik - Aufgabenblatt 1 - WiSe 2024/25
 <sup>Prof. Dr. Kathrin Ungru
 Peter Weßeler, M.Sc.
 <sup>

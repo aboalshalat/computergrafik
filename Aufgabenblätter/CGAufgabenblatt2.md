@@ -31,7 +31,7 @@ enthält und hierarchisch anordnet. In src/szenegraph ist der Rohbau fur einen *
 Erzeugen Sie mit Hilfe der gegebenen *Szenegraph* Struktur, die hierarchische Szene aus Ihrer Skizze und geben Sie die **Parameter** der **Himmelskörper** in der Tabelle als Text an geeigneter Stelle in der Hierarchie aus. Uberprüfen
 Sie die Ausgabe Ihres Szenegraphen mit Hilfe des Formatierungstools auf http://jsbeautifier.org.
 
-Hinweis: Achten Sie auch hier auf Objektorientiertheit. Ein guter Ansatz ist beispielsweise die Erstellung der Objekte Orb und **Orbit**, in denen jeweils sich wiederholende Teile des Szenegraphen gekapselt werden.
+>⚠️**Hinweis**: Achten Sie auch hier auf Objektorientiertheit. Ein guter Ansatz ist beispielsweise die Erstellung der Objekte Orb und **Orbit**, in denen jeweils sich wiederholende Teile des Szenegraphen gekapselt werden.
 
 ## Aufgabe P5 - Szene (Interaktion)
 

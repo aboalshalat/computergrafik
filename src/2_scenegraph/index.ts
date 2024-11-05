@@ -1,20 +1,35 @@
-// Objekte erstellen
-import {Component} from "./component"
-import {Scenegraph} from "./scenegraph"
+import { Scene } from "./scene";
+import * as Stats from "stats.js";
 
-// Objekt 1
-let component1 = new Component("Objekt1");
+/**
+ * Represents an animated scene.
+ */
+class AnimatedScene {
+    private stats: Stats;
+    private scene: Scene;
 
-// Objekt 2
-let component2 = new Component("Objekt2");
-//...
+    /**
+     * Initializes a new instance of the AnimatedScene class.
+     */
+    constructor() {
+        // Stats.js is a library that provides performance monitoring for your application.
+        this.stats = new Stats();
+        // showPanel(panelNumber) shows the panel with the given number. 0 is the FPS panel.
+        this.stats.showPanel(0); // 0: fps, 1: ms, 2: mb, 3+: custom
+        // appendChild(child) appends a node as the last child of a node.
+        document.body.appendChild(this.stats.dom);
+        
+        this.scene = new Scene();
+    }
+    
+    public draw() {
+        this.stats.begin();
+        this.scene.draw();
+        this.stats.end();
 
-
-// Szene bauen
-component1.addChild(component2);
-
-
-// zeichne Szenegraph, gebe Wurzelobjekt als Start
-let scene = new Scenegraph(component1);
-
-scene.draw();
+        requestAnimationFrame(() => this.draw());
+    }
+}
+// Create a new AnimatedScene object and draw the scene.
+const animatedScene = new AnimatedScene();
+animatedScene.draw();

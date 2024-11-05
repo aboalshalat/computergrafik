@@ -4,12 +4,14 @@ import { mat4 } from "gl-matrix";
  * A stack of matrices used for hierarchical transformations in a scene graph.
  */
 export class MatrixStack {
-    private matrixStack: mat4[] = [];
+    private matrixStack: mat4[];
 
     /**
      * Constructs a new MatrixStack.
      */
-    constructor() {}
+    constructor() {
+        this.matrixStack = [];
+    }
 
     /**
      * Pushes a matrix onto the stack.

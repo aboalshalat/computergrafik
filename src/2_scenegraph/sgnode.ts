@@ -1,10 +1,20 @@
+import { mat4 } from "gl-matrix";
+
 /**
  * Represents a node in a scene graph.
  */
 export class SGNode {
-  private children: SGNode[] = [];
+  private children: SGNode[];
+  private transform: mat4;
 
-  constructor() {}
+  constructor() {
+    this.children = [];
+    this.transform = mat4.create();
+  }
+
+  getTransformation(): mat4 {
+    return this.transform;
+  }
 
   /**
    * Returns the children of this node.
@@ -43,5 +53,6 @@ export class SGNode {
   /**
    * Draws this node and its children.
    */
-  draw(): void {}
+  draw(): void {
+  }
 }

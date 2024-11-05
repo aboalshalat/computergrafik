@@ -57,23 +57,24 @@ export class Scene {
         // set the projection matrix to the identity matrix 
         mat4.identity(this.projectionMatrix);
 
-        // Zusammensetzen eines Dreieck
-        // 
+        const origin = vec3.create();
+        vec3.set(origin, 0, 0, 0);
+    
         const v1 = vec3.create();
         vec3.set(v1, -0.75, 0.75, 0.0);
-        // 
+
         const v2 = vec3.create();
         vec3.set(v2, -0.75, -0.75, 0.0);
-        // set the z value to 0.0
+
         const v3 = vec3.create();
         vec3.set(v3, 0.75, -0.75, 0.0);
-        // 
+
         const v4 = vec3.create();
-        vec3.set(v4, -0.5, -0.5, 0.5);
+        vec3.set(v4, 0.75, 0.75, 0.0);
 
         this.triangle = new Triangle(v1, v2, v3);
-        this.rectangle = new Rectangle(v2, 1.5, 1.5, 0, 0 ,0);
-        this.cuboid = new Cuboid(v4, 1, 1, 1);
+        this.rectangle = new Rectangle(v3, v4, v1);
+        this.cuboid = new Cuboid(origin, 1, 1, 1);
     }
 
     public rotateX(angle: number){
@@ -102,8 +103,8 @@ export class Scene {
         gl.uniformMatrix4fv(this.mvMatrixUniform, false, this.modelViewMatrix);
 
         //this.triangle.draw();
-        this.rectangle.draw();
-        //this.cuboid.draw();
+        //this.rectangle.draw();
+        this.cuboid.draw();
         //test
     }
 }

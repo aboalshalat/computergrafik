@@ -18,9 +18,9 @@ export class Scene {
 
     public constructor() {
         this.sonne = new Orb(0.2, 7.25, 0, 0);
-        this.erde = new Orb(0.15, 23.45, 0.6, 0);
-        this.mond = new Orb(0.04, 1.54, 0.2, 5.145);
-        this.mars = new Orb(0.075, 25.19, 0.9, 1.85);
+        this.erde = new Orb(0.1, 23.45, 0.6, 0);
+        this.mond = new Orb(0.01, 1.54, 0.2, 5.145);
+        this.mars = new Orb(0.05, 25.19, 0.9, 1.85);
         this.cube = new Cuboid(vec3.fromValues(0, 0, 0), 1, 1, 1);
         this.keyboard = new KeyboardControls();
 

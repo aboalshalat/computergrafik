@@ -1,6 +1,5 @@
-import { vec3 } from "gl-matrix";
+import { mat4, vec3 } from "gl-matrix";
 import { Cuboid } from "../1_scene/cuboid";
-import { Component } from "./component";
 import { SGNode } from "./sgnode";
 
 export class Orb extends SGNode {
@@ -8,6 +7,7 @@ export class Orb extends SGNode {
     private neigung: number;
     private orbitRadius: number;
     private orbitNeigung: number;
+    private readonly sphere: Cuboid;
 
     constructor(durchmesser: number, neiung: number, orbitRadius: number, orbitNeigung: number){
         super();
@@ -15,11 +15,20 @@ export class Orb extends SGNode {
         this.neigung = neiung;
         this.orbitRadius = orbitRadius;
         this.orbitNeigung = orbitNeigung;
-        this.addChild(new Cuboid(vec3.create(), durchmesser, durchmesser, durchmesser));
+        this.sphere = new Cuboid(vec3.create(), durchmesser, durchmesser, durchmesser);
+
+        mat4.translate(this.transform, this.transform, vec3.fromValues(this.orbitRadius, 0, 0));
+
+        this.addChild(this.sphere);
     }
 
     public draw(): void {
         super.draw();
-        //return super.draw() + `Durchmesser: ${this.durchmesser}, Neigung: ${this.neigung}, Orbit-Radius: ${this.orbitRadius}, Orbit-Neigung: ${this.orbitNeigung}`;
+        
+        if(this.orbitRadius != 0){
+            const rotation = mat4.create();
+            mat4.fromRotation(rotation, 1.0 / (this.orbitRadius * 60.0), vec3.fromValues(0, 0, 1));
+            mat4.multiply(this.transform, rotation, this.transform);
+        }
     }
 }

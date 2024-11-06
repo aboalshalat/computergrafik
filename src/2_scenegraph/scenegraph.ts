@@ -24,7 +24,7 @@ export class Scenegraph {
 	 */
 	constructor(rootNode: SGNode) {
 		this.root = rootNode;
-		
+
 		// set the viewport to the size of the canvas wiche is the size (500, 500)
         gl.viewport(0, 0, gl.canvas.width, gl.canvas.height);
         // set the background color of the canvas
@@ -35,19 +35,25 @@ export class Scenegraph {
         // create a new 4x4 matrix to project the 3D scene onto a 2D screen
         this.projectionMatrix = mat4.create();
 
-        // s
         mat4.identity(this.modelViewMatrix);
-        // set the projection matrix to the identity matrix 
         mat4.identity(this.projectionMatrix);
+
+		this.matrixStack = new MatrixStack();
 	}
 
 	traverse(node: SGNode): void {
+		this.matrixStack.push(this.modelViewMatrix);
+
+		mat4.multiply(this.modelViewMatrix, this.modelViewMatrix, node.getTransformation());
+        gl.uniformMatrix4fv(this.mvMatrixUniform, false, this.modelViewMatrix);
+
 		node.draw();
+
 		for (const child of node.getChildren()) {
-			console.log("child draw");
-			child.draw();
 			this.traverse(child);
 		}
+
+		mat4.copy(this.modelViewMatrix, this.matrixStack.pop());
 	}
 
 	/**
@@ -59,8 +65,7 @@ export class Scenegraph {
         mat4.identity(this.modelViewMatrix);
         mat4.identity(this.projectionMatrix);
 
-        gl.uniformMatrix4fv(this.pMatrixUniform, false, this.projectionMatrix);
-        gl.uniformMatrix4fv(this.mvMatrixUniform, false, this.modelViewMatrix);
+		gl.uniformMatrix4fv(this.pMatrixUniform, false, this.projectionMatrix);
 
 		this.traverse(this.root);
 	}

@@ -5,11 +5,15 @@ import { mat4 } from "gl-matrix";
  */
 export class SGNode {
   private children: SGNode[];
-  private transform: mat4;
+  protected transform: mat4;
 
   constructor() {
     this.children = [];
     this.transform = mat4.create();
+  }
+
+  setTransformation(tranform: mat4): void {
+    mat4.copy(this.transform, tranform);
   }
 
   getTransformation(): mat4 {
@@ -52,7 +56,7 @@ export class SGNode {
 
   /**
    * Draws this node and its children.
-   */
+  */
   draw(): void {
   }
 }

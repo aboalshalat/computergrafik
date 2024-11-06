@@ -1,4 +1,4 @@
-import { mat4, vec3 } from "gl-matrix";
+import { mat4, vec3, vec4 } from "gl-matrix";
 import { Cuboid } from "../1_scene/cuboid";
 import { SGNode } from "./sgnode";
 import { Sphere } from "./sphere";
@@ -16,7 +16,7 @@ export class Orb extends SGNode {
         this.neigung = neiung;
         this.orbitRadius = orbitRadius;
         this.orbitNeigung = orbitNeigung;
-        this.sphere = new Sphere(durchmesser, 10, 10);
+        this.sphere = new Sphere(durchmesser, 100, 100);
 
         mat4.translate(this.transform, this.transform, vec3.fromValues(this.orbitRadius, 0, 0));
 

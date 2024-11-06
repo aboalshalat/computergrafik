@@ -32,11 +32,11 @@ export class KeyboardControls extends SGNode {
                 mat4.multiply(this.transform, this.transform, rotation);
                 break;
             case "ArrowUp":
-                mat4.fromRotation(rotation, -0.1, vec3.fromValues(1, 0, 0));
+                mat4.fromRotation(rotation, 0.1, vec3.fromValues(1, 0, 0));
                 mat4.multiply(this.transform, this.transform, rotation);
                 break;
             case "ArrowDown":
-                mat4.fromRotation(rotation, 0.1, vec3.fromValues(1, 0, 0));
+                mat4.fromRotation(rotation, -0.1, vec3.fromValues(1, 0, 0));
                 mat4.multiply(this.transform, this.transform, rotation);
                 break;
         }

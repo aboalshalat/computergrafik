@@ -1,4 +1,4 @@
-import { mat4 } from "gl-matrix";
+import { mat4, vec4 } from "gl-matrix";
 
 /**
  * Represents a node in a scene graph.
@@ -6,10 +6,19 @@ import { mat4 } from "gl-matrix";
 export class SGNode {
   private children: SGNode[];
   protected transform: mat4;
+  protected color: vec4;
 
   constructor() {
     this.children = [];
     this.transform = mat4.create();
+  }
+
+  getColor(): vec4 {
+    return this.color;
+  }
+
+  setColor(color: vec4): void{
+    this.color = color;
   }
 
   setTransformation(tranform: mat4): void {

@@ -9,11 +9,8 @@ precision highp float;
 in vec3 fragmentPostition;
 // The output color of the fragment.
 out vec4 outFragColor;
+uniform vec4 uColor;
 
 void main(void) {
-    // offset the fragment position by (0.75, 0.75, 0.0) and set the output color to white.
-    // vec3 ist ein 3D Vektor x y z
-    vec3 offset = vec3(1.0, 1.0, 1.0);
-    // vec4 ist ein 4D Vektor x y z w
-    outFragColor = vec4((fragmentPostition + offset) * 0.5, 1.0);
+    outFragColor = uColor;
 }

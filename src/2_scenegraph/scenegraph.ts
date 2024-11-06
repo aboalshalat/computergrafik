@@ -1,4 +1,4 @@
-import { mat4 } from "gl-matrix";
+import { mat4, vec4 } from "gl-matrix";
 import { SGNode } from "./sgnode";
 import { gl, shaderProgram } from "../webgl2";
 import { MatrixStack } from "./matrixstack";
@@ -14,9 +14,11 @@ export class Scenegraph {
 
     private readonly pMatrixUniform: WebGLUniformLocation;
     private readonly mvMatrixUniform: WebGLUniformLocation;
+	private readonly colorUniform: WebGLUniformLocation;
 
     private readonly modelViewMatrix: mat4;
     private readonly projectionMatrix: mat4;
+
 
 	/**
 	 * Creates a new scenegraph with the given root node.
@@ -25,15 +27,15 @@ export class Scenegraph {
 	constructor(rootNode: SGNode) {
 		this.root = rootNode;
 
-		// set the viewport to the size of the canvas wiche is the size (500, 500)
         gl.viewport(0, 0, gl.canvas.width, gl.canvas.height);
-        // set the background color of the canvas
+
         this.pMatrixUniform = gl.getUniformLocation(shaderProgram, "uProjectionMatrix");
         this.mvMatrixUniform = gl.getUniformLocation(shaderProgram, "uModelViewMatrix");
-        // create a new 4x4 matrix to transform the 3D scene objects in the 3D space
+
         this.modelViewMatrix = mat4.create();
-        // create a new 4x4 matrix to project the 3D scene onto a 2D screen
         this.projectionMatrix = mat4.create();
+
+		this.colorUniform = gl.getUniformLocation(shaderProgram, "uColor");
 
         mat4.identity(this.modelViewMatrix);
         mat4.identity(this.projectionMatrix);
@@ -47,11 +49,20 @@ export class Scenegraph {
 		mat4.multiply(this.modelViewMatrix, this.modelViewMatrix, node.getTransformation());
         gl.uniformMatrix4fv(this.mvMatrixUniform, false, this.modelViewMatrix);
 
+		const lastColor: Float32Array = gl.getUniform(shaderProgram, this.colorUniform) as Float32Array;
+
+		const nodeColor: vec4 = node.getColor();
+		if(nodeColor != null){
+			gl.uniform4f(this.colorUniform, nodeColor[0], nodeColor[1], nodeColor[2], nodeColor[3]);
+		}
+
 		node.draw();
 
 		for (const child of node.getChildren()) {
 			this.traverse(child);
 		}
+
+		gl.uniform4f(this.colorUniform, lastColor[0], lastColor[1], lastColor[2], lastColor[3]);
 
 		mat4.copy(this.modelViewMatrix, this.matrixStack.pop());
 	}
@@ -66,6 +77,7 @@ export class Scenegraph {
         mat4.identity(this.projectionMatrix);
 
 		gl.uniformMatrix4fv(this.pMatrixUniform, false, this.projectionMatrix);
+		gl.uniform4f(this.colorUniform, 0.7, 0.7, 0.7, 1.0);
 
 		this.traverse(this.root);
 	}

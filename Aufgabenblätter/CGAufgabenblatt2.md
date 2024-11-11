@@ -38,8 +38,8 @@ Sie die Ausgabe Ihres Szenegraphen mit Hilfe des Formatierungstools auf http://j
 Integrieren Sie die bestehende Szene in Ihren Szenegraphen. Geben Sie nun statt Text, hierarchisch angeordnete 3D Objekte aus. Realisieren Sie alle Parameter aus der Tabelle (s.o.) und skalieren Sie diese wenn nötig sinnvoll fur die Darstellung. Nutzen Sie Ihren Würfel als Platzhalter für das Kugel-Grundobjekt. Optional: Erstellen Sie ein neues 3D Grundobjekt *Kugel*. Gehen Sie wie folgt vor:
 - Erstellen Sie eine Klasse *Scene* in der Sie den Szenegraphen aufbauen. Erweitern Sie Ihren Szenegraphen, so dass statt Text eine 3D Szene im Browser ausgegeben wird.
 
-- Ergänzen Sie dabei die Klasse *Scenegraph* so, dass hierarchische Transformationen durchgefuhrt werden
-können. Fugen Sie der Klasse hierzu einen *Matrix-Stack* hinzu und verschieben Sie die *Model-View-Matrix* aus *webglstart.ts* als Membervariable in *Scenegraph* ein. Setzen Sie sich mit der Bedeutung des *Matrix-Stack* im Szenegraph auseinander und fugen ihn und die *Model-View-Matrix* an der richtigen Stelle in den Quellcode ein.
+- Ergänzen Sie dabei die Klasse *Scenegraph* so, dass hierarchische Transformationen durchgeführt werden
+können. Fügen Sie der Klasse hierzu einen *Matrix-Stack* hinzu und verschieben Sie die *Model-View-Matrix* aus *webglstart.ts* als Membervariable in *Scenegraph* ein. Setzen Sie sich mit der Bedeutung des *Matrix-Stack* im Szenegraph auseinander und fügen ihn und die *Model-View-Matrix* an der richtigen Stelle in den Quellcode ein.
 
 - Es ist außerdem sinnvoll, dass jeder Knoten (*SGNode*) des Szenegraphen eine eigene Transformations-Matrix
 (T*Knoten*) erhält, die in *Scenegraph* zur Berechnung der aktuellen gesamt *Model-View-Matrix* (T) verwendet wird.

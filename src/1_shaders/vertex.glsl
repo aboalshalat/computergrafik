@@ -23,7 +23,7 @@
 
 
 in vec3 aVertexPosition;
-out vec3 fragmentPostition;
+out vec4 fragmentPostition;
 // wird verwendet, um die Position des Vertex zu transformieren wahrend (Drehung und Skalirugn)
 // es sind als uniform deklariert, weil sie sich nicht von Vertex zu Vertex ändern 
 // und nicht von der Vertex-Position abhängen
@@ -38,5 +38,5 @@ void main(void) {
   // ist ein built-in variable, die die endgültige Position des Vertex in der Scene speichert
   gl_Position = pos;
   // fragmentPostition wird an den Fragment Shader weitergegeben, um die Farbe des Fragments zu berechnen
-  fragmentPostition = vec3(pos);
+  fragmentPostition = vec4(pos);
 }

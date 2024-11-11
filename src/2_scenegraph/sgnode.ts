@@ -5,7 +5,7 @@ import { mat4, vec4 } from "gl-matrix";
  */
 export class SGNode {
   private children: SGNode[];
-  protected transform: mat4;
+  public transform: mat4;
   protected color: vec4;
 
   constructor() {

@@ -6,30 +6,20 @@ import { Sphere } from "./sphere";
 export class Orb extends SGNode {
     private durchmesser: number;
     private neigung: number;
-    private orbitRadius: number;
-    private orbitNeigung: number;
-    private readonly sphere: Sphere;
+    private readonly sphere: Cuboid;
 
-    constructor(durchmesser: number, neiung: number, orbitRadius: number, orbitNeigung: number){
+    constructor(durchmesser: number, neiung: number){
         super();
         this.durchmesser = durchmesser;
         this.neigung = neiung;
-        this.orbitRadius = orbitRadius;
-        this.orbitNeigung = orbitNeigung;
-        this.sphere = new Sphere(durchmesser, 100, 100);
-
-        mat4.translate(this.transform, this.transform, vec3.fromValues(this.orbitRadius, 0, 0));
+        this.sphere = new Cuboid(vec3.fromValues(0, 0, 0), durchmesser, durchmesser, durchmesser);
 
         this.addChild(this.sphere);
+
+        mat4.rotateZ(this.sphere.transform, this.sphere.transform, this.neigung / 360 * 2 * Math.PI);
     }
 
     public draw(): void {
         super.draw();
-        
-        if(this.orbitRadius != 0){
-            const rotation = mat4.create();
-            mat4.fromRotation(rotation, 1.0 / (this.orbitRadius * 60.0), vec3.fromValues(0, 0, 1));
-            mat4.multiply(this.transform, rotation, this.transform);
-        }
     }
 }

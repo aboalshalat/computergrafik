@@ -38,11 +38,13 @@ class WebGL2 {
         this.canvas = <HTMLCanvasElement>document.getElementById(canvasID);
         this.gl = this.canvas.getContext("webgl2");
         this.initShaders();
-
+        
         this.gl.clearColor(0.0, 0.0, 0.0, 1.0);
         this.gl.enable(this.gl.DEPTH_TEST);
         this.gl.enable(this.gl.CULL_FACE);
-
+        // gl.getParameter(pname) returns a parameter from the WebGL context
+        // this.gl.VERSION returns the version of the WebGL API supported by the browser
+        // this.gl.SHADING_LANGUAGE returns the shading language version
         console.log(this.gl.getParameter(this.gl.VERSION));
         console.log(this.gl.getParameter(this.gl.SHADING_LANGUAGE_VERSION));
     }
@@ -121,7 +123,9 @@ class WebGL2 {
         return this.gl;
     }
 }
-
+// Export the WebGL2 instance, shader program, and WebGL2 rendering context.
 const webgl2 = WebGL2.getInstance();
+// Export the shader program and WebGL2 rendering context. 
 export const shaderProgram = webgl2.getShaderProgram();
+// Export the WebGL2 rendering context. to be used in other classes
 export const gl = webgl2.getGL();

@@ -37,7 +37,7 @@ export class Component extends SGNode {
      * @returns A string representation of the component.
      */
     public draw(): string {
-        return `${this.name} ,`;
+        return `${this.name}, `;
     }
 
     /**

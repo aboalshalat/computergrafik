@@ -2,9 +2,10 @@
  * by Kathrin Ungru, kathrin.ungru@fh-muenster.de
  * University of Applied Sciences Münster
  */
+import { SGNode } from "../2_scenegraph/sgnode";
 import { gl, shaderProgram } from "../webgl2";
 
-export class Sphere {
+export class Sphere extends SGNode {
     /* 
     * Zeichne Kugel mit TRIANGLE_STRIPs
     *
@@ -34,6 +35,7 @@ export class Sphere {
     private vertexPosAttribute: number;
 
     constructor(radius: number) {
+        super();
 
         const latitudeBands = 100;
         const longitudeBands = 100;

@@ -1,16 +1,32 @@
-import { mat4, vec4 } from "gl-matrix";
+import { mat4, ReadonlyMat4, vec3, vec4 } from "gl-matrix";
 
 /**
  * Represents a node in a scene graph.
  */
 export class SGNode {
   private children: SGNode[];
-  public transform: mat4;
+  protected transform: mat4;
   protected color: vec4;
 
   constructor() {
     this.children = [];
     this.transform = mat4.create();
+  }
+
+  rotateX(rotation: number): void{
+    mat4.rotateX(this.transform, this.transform, rotation);
+  }
+
+  rotateY(rotation: number): void{
+    mat4.rotateY(this.transform, this.transform, rotation);
+  }
+
+  rotateZ(rotation: number): void{
+    mat4.rotateZ(this.transform, this.transform, rotation);
+  }
+
+  translate(x: number, y: number, z: number){
+    mat4.translate(this.transform, this.transform, vec3.fromValues(x, y, z));
   }
 
   getColor(): vec4 {
@@ -25,8 +41,8 @@ export class SGNode {
     mat4.copy(this.transform, tranform);
   }
 
-  getTransformation(): mat4 {
-    return this.transform;
+  getTransformation(): ReadonlyMat4 {
+    return mat4.clone(this.transform);
   }
 
   /**

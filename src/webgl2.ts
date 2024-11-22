@@ -40,7 +40,7 @@ class WebGL2 {
         this.initShaders();
         
         this.gl.clearColor(0.0, 0.0, 0.0, 1.0);
-        this.gl.enable(this.gl.DEPTH_TEST);
+        this.gl.enable(this.gl.DEPTH_TEST); //DEPTH_TEST ≙ Z-Buffer?
         this.gl.enable(this.gl.CULL_FACE);
         // gl.getParameter(pname) returns a parameter from the WebGL context
         // this.gl.VERSION returns the version of the WebGL API supported by the browser

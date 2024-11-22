@@ -27,14 +27,15 @@ out vec4 fragmentPostition;
 // wird verwendet, um die Position des Vertex zu transformieren wahrend (Drehung und Skalirugn)
 // es sind als uniform deklariert, weil sie sich nicht von Vertex zu Vertex ändern 
 // und nicht von der Vertex-Position abhängen
-uniform mat4 uModelViewMatrix; 
+uniform mat4 uModelMatrix; 
+uniform mat4 uViewMatrix;
 uniform mat4 uProjectionMatrix;
 
 
 void main(void) {
 
   // Setzt der Position des Vertex
-  vec4 pos = uProjectionMatrix * uModelViewMatrix * vec4(aVertexPosition, 1.0);
+  vec4 pos = uProjectionMatrix * uViewMatrix * uModelMatrix * vec4(aVertexPosition, 1.0);
   // ist ein built-in variable, die die endgültige Position des Vertex in der Scene speichert
   gl_Position = pos;
   // fragmentPostition wird an den Fragment Shader weitergegeben, um die Farbe des Fragments zu berechnen

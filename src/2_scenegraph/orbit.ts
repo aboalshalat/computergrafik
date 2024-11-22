@@ -4,14 +4,17 @@ import { SGNode } from "./sgnode";
 export class Orbit extends SGNode {
     private radius: number;
     private neigung: number;
-    private orbitProgress: number;
+    private umlaufperiode: number;
     private orbitAchse: vec3;
+    private lastUpdate: number;
 
-    constructor(radius: number, neigung: number){
+    constructor(radius: number, neigung: number, umlaufperiode: number){
         super();
         this.radius = radius;
         this.neigung = neigung;
-        this.orbitProgress = 0.0;
+        this.umlaufperiode = umlaufperiode;
+        
+        this.lastUpdate = performance.now();
 
         mat4.rotateZ(this.transform, this.transform, neigung / 360 * Math.PI * 2);
         mat4.translate(this.transform, this.transform, vec3.fromValues(this.radius, 0, 0));
@@ -21,10 +24,21 @@ export class Orbit extends SGNode {
 
     draw(){
         super.draw();
-        const rotationMatrix = mat4.create();
-        mat4.fromRotation(rotationMatrix, 1 / this.radius / 100, this.orbitAchse);
-        mat4.multiply(this.transform, rotationMatrix, this.transform);
-        
-        mat4.rotateY(this.transform, this.transform, - 1 / this.radius / 100);
+        const time = performance.now();
+        const delta = time - this.lastUpdate;
+        const timeFactor = 1000 / 60 / delta;
+
+        if(this.umlaufperiode != 0){
+            const rotation = 1 / this.umlaufperiode * 5 * timeFactor;
+            const rotationMatrix = mat4.create();
+
+            mat4.fromRotation(rotationMatrix, rotation, this.orbitAchse);
+            mat4.multiply(this.transform, rotationMatrix, this.transform);
+            
+            //rotate back so the orbs dont spin with the orbit
+            mat4.rotateY(this.transform, this.transform, -rotation);
+        }
+
+        this.lastUpdate = time;
     }
 }

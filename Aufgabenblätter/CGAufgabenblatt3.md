@@ -17,8 +17,7 @@ Das Praktikum gilt als bestanden, wenn alle Aufgaben dieses Arbeitsblattes erfol
 ## Benötigte Ausstattung
 
 - Ihr Ergebnis aus Aufgabenblatt 2
-- Klonen Sie Branch pr3 im Git Repository der Veranstaltung (https://git.fh-muenster.de/vclab/cg/
-cg-wise22)
+- Klonen Sie Branch pr3 im Git Repository der Veranstaltung (https://git.fh-muenster.de/vclab/cg-wise24)
 
 ## Aufgabe P6 - Kamera (Projektion)
 

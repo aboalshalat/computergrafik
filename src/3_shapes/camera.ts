@@ -31,7 +31,8 @@ export class Camera extends SGNode {
     }
 
     zoom(delta: number){
-        this.fov -= delta / 180;
+        this.fov = Math.max(Math.min(this.fov - delta / 100, Math.PI), 0);
+        
         mat4.perspective(this.projectionMatrix, this.fov, window.innerWidth / window.innerHeight, this.near, this.far);
     }
 

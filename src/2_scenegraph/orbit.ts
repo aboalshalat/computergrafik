@@ -15,7 +15,7 @@ export class Orbit extends SGNode {
         this.umlaufperiode = umlaufperiode;
         
         this.lastUpdate = performance.now();
-
+        
         mat4.rotateZ(this.transform, this.transform, neigung / 360 * Math.PI * 2);
         mat4.translate(this.transform, this.transform, vec3.fromValues(this.radius, 0, 0));
 
@@ -26,10 +26,10 @@ export class Orbit extends SGNode {
         super.draw();
         const time = performance.now();
         const delta = time - this.lastUpdate;
-        const timeFactor = 1000 / 60 / delta;
+        const timeFactor = delta / 1000;
 
         if(this.umlaufperiode != 0){
-            const rotation = 1 / this.umlaufperiode * 5 * timeFactor;
+            const rotation = 1 / this.umlaufperiode * timeFactor * Math.PI * 2;
             const rotationMatrix = mat4.create();
 
             mat4.fromRotation(rotationMatrix, rotation, this.orbitAchse);

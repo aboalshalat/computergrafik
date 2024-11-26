@@ -19,20 +19,19 @@ export class Orb extends SGNode {
         this.lastUpdate = performance.now();
         //this.sphere = new Sphere(durchmesser / 2);
         this.sphere = new Cuboid(vec3.fromValues(0, 0, 0), durchmesser, durchmesser, durchmesser);
-
         this.addChild(this.sphere);
 
-        this.sphere.rotateZ(this.neigung / 360 * 2 * Math.PI);
+        this.rotateZ(this.neigung / 360 * 2 * Math.PI);
     }
 
     public draw(): void {
         super.draw();
         const time = performance.now();
         const delta = time - this.lastUpdate;
-        const timeFactor = 1000 / 60 / delta;
+        const timeFactor = delta / 1000;
 
         if(this.rotationsPeriode != 0){
-            const rotation = 1 / this.rotationsPeriode/10 * timeFactor;
+            const rotation = 1 / this.rotationsPeriode * timeFactor * Math.PI * 2;
             this.sphere.rotateY(rotation);
         }
         

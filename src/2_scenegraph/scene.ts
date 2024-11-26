@@ -17,6 +17,7 @@ export class Scene {
     private readonly camera: Camera;
 
     private readonly sonne: Orb;
+    private readonly sonnenOrbit: Orbit;
     private readonly erde: Orb;
     private readonly erdOrbit: Orbit;
     private readonly mond: Orb;
@@ -27,6 +28,7 @@ export class Scene {
     public constructor() {
         this.sonne = new Orb(0.3, 7.25, 25.38);
         this.sonne.setColor(vec4.fromValues(1.0, 0.8, 0.0, 1.0));
+        this.sonnenOrbit = new Orbit(0, 0, 0);
 
         this.erde = new Orb(0.15, 23.45, 1);
         this.erde.setColor(vec4.fromValues(0.1, 0.8, 0.1, 1.0));
@@ -45,16 +47,15 @@ export class Scene {
         this.keyboard = new KeyboardControls(this.camera);
         this.root = new SGNode();
 
-        //TODO Szengraph Skizze
-
         this.root.addChild(this.camera);
         this.root.addChild(this.keyboard);
-        this.keyboard.addChild(this.sonne);
-        this.sonne.addChild(this.erdOrbit);
+        this.keyboard.addChild(this.sonnenOrbit);
+        this.sonnenOrbit.addChild(this.sonne);
+        this.sonnenOrbit.addChild(this.erdOrbit);
         this.erdOrbit.addChild(this.erde);
-        this.erde.addChild(this.mondOrbit); 
+        this.erdOrbit.addChild(this.mondOrbit); 
         this.mondOrbit.addChild(this.mond);
-        this.sonne.addChild(this.marsOrbit);
+        this.sonnenOrbit.addChild(this.marsOrbit);
         this.marsOrbit.addChild(this.mars);
 
         this.scenegraph = new Scenegraph(this.root);

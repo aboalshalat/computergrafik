@@ -36,6 +36,6 @@ void main(void) {
         specular = vec4(vec3(specLight), 1.0) * uMaterialSpecular * uLightSpecular;
     }
     
-    outFragColor = emissiv + ambient + specular;
-    outFragColor = vec4(vNormalVec[0] / vNormalVec[0], 1.0, 1.0, 1.0);
+    //outFragColor = emissiv + ambient + specular;
+    outFragColor = vec4(vNormalVec, 1.0);
 }

@@ -45,16 +45,18 @@ export class Triangle {
      */
     private initBuffers() {
         this.vertexPosBuffer = gl.createBuffer();
-        this.normalBuffer = gl.createBuffer();
 
         // gl.ARRAY_BUFFER Buffer containing vertex attributes, 
         // such as vertex coordinates, texture coordinate data, or vertex color data. 
         gl.bindBuffer(gl.ARRAY_BUFFER, this.vertexPosBuffer);
-        gl.bindBuffer(gl.ARRAY_BUFFER, this.normalBuffer);
 
         // Float32Array An array of 32-bit floating point values.
         // gl.STATIC_DRAW The data store contents will be modified once and used many times.
         gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(this.vertices), gl.STATIC_DRAW);
+
+
+        this.normalBuffer = gl.createBuffer();
+        gl.bindBuffer(gl.ARRAY_BUFFER, this.normalBuffer);
 
         const edge1 = vec3.create();
         const edge2 = vec3.create();
@@ -77,14 +79,18 @@ export class Triangle {
      */
     public draw() {
         gl.bindBuffer(gl.ARRAY_BUFFER, this.vertexPosBuffer);
-        gl.bindBuffer(gl.ARRAY_BUFFER, this.normalBuffer);
+        
         // vertexAttribPointer(index, size, type, normalized, stride, offset)
         // gl.FLOAT: 32-bit IEEE floating point number
         // false: values should not be normalized
         // 0: no extra data between each position
         // 0: start at the beginning of the buffer
         gl.vertexAttribPointer(this.vertexPosAttribute, 3, gl.FLOAT, false, 0, 0);
+
+
+        gl.bindBuffer(gl.ARRAY_BUFFER, this.normalBuffer);
         gl.vertexAttribPointer(this.normalAttribute, 3, gl.FLOAT, false, 0, 0);
+        
         // gl.drawArrays(mode, first, count)
         // mode can be POINTS, LINES, LINE_STRIP, LINE_LOOP, TRIANGLES, TRIANGLE_STRIP, TRIANGLE_FAN
         // gl.TRIANGLES: Draws a sequence of triangles (three-sided polygons) 

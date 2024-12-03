@@ -8,7 +8,7 @@ export class Orb extends SGNode {
     private neigung: number;
     private rotationsPeriode: number;
     private lastUpdate: number;
-    private readonly sphere: Cuboid;
+    private readonly sphere: Sphere;
 
     constructor(durchmesser: number, neiung: number, rotationsPeridode: number){
         super();
@@ -17,8 +17,8 @@ export class Orb extends SGNode {
         this.rotationsPeriode = rotationsPeridode;
 
         this.lastUpdate = performance.now();
-        //this.sphere = new Sphere(durchmesser / 2);
-        this.sphere = new Cuboid(vec3.fromValues(0, 0, 0), durchmesser, durchmesser, durchmesser);
+        this.sphere = new Sphere(durchmesser / 2);
+        //this.sphere = new Cuboid(vec3.fromValues(0, 0, 0), durchmesser, durchmesser, durchmesser);
         this.addChild(this.sphere);
 
         this.rotateZ(this.neigung / 360 * 2 * Math.PI);

@@ -2,10 +2,11 @@
  * Represents a keyboard controller that listens to keydown events.
  */
 export class Keyboard {
-    /**
-     * Creates a new instance of the Keyboard class.
-     */
-    constructor() {
+    
+    private keyCallback : (key: string) => void;
+
+    constructor(callback : (key : string) => void) {
+        this.keyCallback = callback;
         document.addEventListener("keydown", this.keyControl.bind(this));
     }
 
@@ -15,5 +16,6 @@ export class Keyboard {
      */
     private keyControl(event: KeyboardEvent) {
         console.log("KeyCode: " + event.key);
+        this.keyCallback(event.key);
     }
 }

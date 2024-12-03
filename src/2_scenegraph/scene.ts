@@ -49,13 +49,18 @@ export class Scene {
 
         this.root.addChild(this.camera);
         this.root.addChild(this.keyboard);
+
         this.keyboard.addChild(this.sonnenOrbit);
+
         this.sonnenOrbit.addChild(this.sonne);
         this.sonnenOrbit.addChild(this.erdOrbit);
-        this.erdOrbit.addChild(this.erde);
-        this.erdOrbit.addChild(this.mondOrbit); 
-        this.mondOrbit.addChild(this.mond);
         this.sonnenOrbit.addChild(this.marsOrbit);
+
+        this.erdOrbit.addChild(this.erde);
+        this.erdOrbit.addChild(this.mondOrbit);
+
+        this.mondOrbit.addChild(this.mond);
+        
         this.marsOrbit.addChild(this.mars);
 
         this.scenegraph = new Scenegraph(this.root);

@@ -6,8 +6,11 @@ import { gl, shaderProgram } from "../webgl2";
  */
 export class Triangle {
     private vertices: number[];
+    private normal: vec3;
     private vertexPosBuffer: WebGLBuffer;
+    private normalBuffer: WebGLBuffer;
     private vertexPosAttribute: number;
+    private normalAttribute: number;
 
     /**
      * Creates a new Triangle object.
@@ -25,9 +28,12 @@ export class Triangle {
         // Get the location of the vertex position attribute in the shader program
         // gl is the WebGL2 rendering context
         this.vertexPosAttribute = gl.getAttribLocation(shaderProgram, "aVertexPosition");
+        this.normalAttribute = gl.getAttribLocation(shaderProgram, "aNormalVec");
         // Enable the vertex position attribute to be used in the shader program
         gl.enableVertexAttribArray(this.vertexPosAttribute);
+        gl.enableVertexAttribArray(this.normalAttribute);
         // Initialize the buffer that will hold the vertex position data    
+        this.normal = vec3.create();
         this.initBuffers();
     }
 
@@ -39,12 +45,30 @@ export class Triangle {
      */
     private initBuffers() {
         this.vertexPosBuffer = gl.createBuffer();
+        this.normalBuffer = gl.createBuffer();
+
         // gl.ARRAY_BUFFER Buffer containing vertex attributes, 
         // such as vertex coordinates, texture coordinate data, or vertex color data. 
         gl.bindBuffer(gl.ARRAY_BUFFER, this.vertexPosBuffer);
+        gl.bindBuffer(gl.ARRAY_BUFFER, this.normalBuffer);
+
         // Float32Array An array of 32-bit floating point values.
         // gl.STATIC_DRAW The data store contents will be modified once and used many times.
         gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(this.vertices), gl.STATIC_DRAW);
+
+        const edge1 = vec3.create();
+        const edge2 = vec3.create();
+
+        vec3.subtract(edge1, this.v2, this.v1);
+        vec3.subtract(edge2, this.v3, this.v1);
+        vec3.cross(this.normal, edge1, edge2);
+        vec3.normalize(this.normal, this.normal);
+
+        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([
+            this.normal[0], this.normal[1], this.normal[2],
+            this.normal[0], this.normal[1], this.normal[2],
+            this.normal[0], this.normal[1], this.normal[2]
+        ]), gl.STATIC_DRAW);
     }
 
     /**
@@ -53,12 +77,14 @@ export class Triangle {
      */
     public draw() {
         gl.bindBuffer(gl.ARRAY_BUFFER, this.vertexPosBuffer);
+        gl.bindBuffer(gl.ARRAY_BUFFER, this.normalBuffer);
         // vertexAttribPointer(index, size, type, normalized, stride, offset)
         // gl.FLOAT: 32-bit IEEE floating point number
         // false: values should not be normalized
         // 0: no extra data between each position
         // 0: start at the beginning of the buffer
         gl.vertexAttribPointer(this.vertexPosAttribute, 3, gl.FLOAT, false, 0, 0);
+        gl.vertexAttribPointer(this.normalAttribute, 3, gl.FLOAT, false, 0, 0);
         // gl.drawArrays(mode, first, count)
         // mode can be POINTS, LINES, LINE_STRIP, LINE_LOOP, TRIANGLES, TRIANGLE_STRIP, TRIANGLE_FAN
         // gl.TRIANGLES: Draws a sequence of triangles (three-sided polygons) 

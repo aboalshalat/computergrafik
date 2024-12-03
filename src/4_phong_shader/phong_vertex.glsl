@@ -1,18 +1,20 @@
 #version 300 es
 
 in vec3 aVertexPosition;
-in vec3 aNormalPosition;
+in vec3 aNormalVec;
 
-uniform mat4 uModelViewMatrix;
+uniform mat4 uModelMatrix;
+uniform mat4 uViewMatrix;
 uniform mat4 uProjectionMatrix;
 uniform mat3 uNormalMatrix;
 
 out vec3 vVertexPos;
-out vec3 vNormalPos;
+out vec3 vNormalVec;
 
 void main(void) {
-    gl_Position = uProjectionMatrix * uModelViewMatrix *vec4(aVertexPosition, 1);
-    vec4 pos = uModelViewMatrix * vec4(aVertexPosition, 1);
+    gl_Position = uProjectionMatrix * uViewMatrix * uModelMatrix * vec4(aVertexPosition, 1);
+
+    vec4 pos = uViewMatrix * uModelMatrix * vec4(aVertexPosition, 1);
     vVertexPos = pos.xyz / pos.w;
-    vNormalPos = normalize(uNormalMatrix * aNormalPosition);
+    vNormalVec = normalize(uNormalMatrix * aNormalVec);
 }

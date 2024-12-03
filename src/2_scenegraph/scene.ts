@@ -6,6 +6,7 @@ import { KeyboardControls } from "./keyboard control";
 import { Orbit } from "./orbit";
 import { Camera } from "../3_shapes/camera";
 import { SGNode } from "./sgnode";
+import { Light } from "../4_material_light/light";
 
 /**
  * Represents a scene to be rendered in WebGL.
@@ -15,6 +16,7 @@ export class Scene {
     private readonly root: SGNode;
     private readonly keyboard: KeyboardControls;
     private readonly camera: Camera;
+    private readonly light: Light;
 
     private readonly sonne: Orb;
     private readonly sonnenOrbit: Orbit;
@@ -46,9 +48,11 @@ export class Scene {
         this.camera.translate(0, 0, 2);
         this.keyboard = new KeyboardControls(this.camera);
         this.root = new SGNode();
+        this.light = new Light(vec4.fromValues(0, 0, 0.0, 1.0), vec4.fromValues(1.0, 1.0, 1.0, 1.0), vec4.fromValues(1.0, 1.0, 1.0, 1.0), vec4.fromValues(1.0, 1.0, 1.0, 1.0));
 
         this.root.addChild(this.camera);
         this.root.addChild(this.keyboard);
+        this.root.addChild(this.light);
 
         this.keyboard.addChild(this.sonnenOrbit);
 

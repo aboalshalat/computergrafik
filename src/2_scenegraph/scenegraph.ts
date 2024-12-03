@@ -1,4 +1,4 @@
-import { mat4, vec4 } from "gl-matrix";
+import { mat3, mat4, vec4 } from "gl-matrix";
 import { SGNode } from "./sgnode";
 import { gl, shaderProgram } from "../webgl2";
 import { MatrixStack } from "./matrixstack";
@@ -16,11 +16,18 @@ export class Scenegraph {
     private readonly projectionMatrixUniform: WebGLUniformLocation;
 	private readonly modelMatrixUniform: WebGLUniformLocation;
     private readonly viewMatrixUniform: WebGLUniformLocation;
-	private readonly colorUniform: WebGLUniformLocation;
+	private readonly normalMatrixUniform: WebGLUniformLocation;
+
+	private readonly materialEmissionUniform: WebGLUniformLocation;
+	private readonly materialAmbientUniform: WebGLUniformLocation;
+	private readonly materialDiffuseUniform: WebGLUniformLocation;
+	private readonly materialSpecularUniform: WebGLUniformLocation;
+	private readonly materialShininessUniform: WebGLUniformLocation;
 
     private readonly projectionMatrix: mat4;
     private readonly modelMatrix: mat4;
 	private readonly viewMatrix: mat4;
+	private readonly normalMatrix: mat3;
 
 	/**
 	 * Creates a new scenegraph with the given root node.
@@ -34,15 +41,18 @@ export class Scenegraph {
         this.projectionMatrixUniform = gl.getUniformLocation(shaderProgram, "uProjectionMatrix");
         this.modelMatrixUniform = gl.getUniformLocation(shaderProgram, "uModelMatrix");
 		this.viewMatrixUniform = gl.getUniformLocation(shaderProgram, "uViewMatrix");
-		this.colorUniform = gl.getUniformLocation(shaderProgram, "uColor");
+		this.normalMatrixUniform = gl.getUniformLocation(shaderProgram, "uNormalMatrix");
+
+		this.materialEmissionUniform = gl.getUniformLocation(shaderProgram, "uMaterialEmission");
+		this.materialAmbientUniform = gl.getUniformLocation(shaderProgram, "uMaterialAmbient");
+		this.materialDiffuseUniform = gl.getUniformLocation(shaderProgram, "uMaterialDiffuse");
+		this.materialSpecularUniform = gl.getUniformLocation(shaderProgram, "uMaterialSpecular");
+		this.materialShininessUniform = gl.getUniformLocation(shaderProgram, "uMaterialShininess");
 
         this.projectionMatrix = mat4.create();
         this.modelMatrix = mat4.create();
 		this.viewMatrix = mat4.create();
-
-        mat4.identity(this.projectionMatrix);
-        mat4.identity(this.modelMatrix);
-		mat4.identity(this.viewMatrix);
+		this.normalMatrix = mat3.create();
 
 		this.matrixStack = new MatrixStack();
 	}
@@ -53,20 +63,35 @@ export class Scenegraph {
 		mat4.multiply(this.modelMatrix, this.modelMatrix, node.getTransformation());
         gl.uniformMatrix4fv(this.modelMatrixUniform, false, this.modelMatrix);
 
-		const lastColor: Float32Array = gl.getUniform(shaderProgram, this.colorUniform) as Float32Array;
+		const viewMatrixValues = gl.getUniform(shaderProgram, this.viewMatrixUniform) as Float32Array;
+		mat4.set(this.viewMatrix, viewMatrixValues[0], viewMatrixValues[1], viewMatrixValues[2], viewMatrixValues[3],
+			viewMatrixValues[4], viewMatrixValues[5], viewMatrixValues[6], viewMatrixValues[7],
+			viewMatrixValues[8], viewMatrixValues[9], viewMatrixValues[10], viewMatrixValues[11],
+			viewMatrixValues[12], viewMatrixValues[13], viewMatrixValues[14], viewMatrixValues[15]);
 
-		const nodeColor: vec4 = node.getColor();
-		if(nodeColor != null){
-			gl.uniform4f(this.colorUniform, nodeColor[0], nodeColor[1], nodeColor[2], nodeColor[3]);
-		}
+		mat3.fromMat4(this.normalMatrix, mat4.multiply(mat4.create(), this.viewMatrix, this.modelMatrix));
+		mat3.invert(this.normalMatrix, this.normalMatrix);
+		mat3.transpose(this.normalMatrix, this.normalMatrix);
+
+		gl.uniformMatrix3fv(this.normalMatrixUniform, false, this.normalMatrix);
+
+		const materialEmission = node.getMaterialEmission();
+		const materialAmbient = node.getMaterialAmbient();
+		const materialDiffuse = node.getMaterialDiffuse();
+		const materialSpecular = node.getMaterialSpecular();
+		const materialShininess = node.getMaterialShininess();
+
+		gl.uniform4fv(this.materialEmissionUniform, materialEmission);
+		gl.uniform4fv(this.materialAmbientUniform, materialAmbient);
+		gl.uniform4fv(this.materialDiffuseUniform, materialDiffuse);
+		gl.uniform4fv(this.materialSpecularUniform, materialSpecular);
+		gl.uniform1f(this.materialShininessUniform, materialShininess);
 
 		node.draw();
 
 		for (const child of node.getChildren()) {
 			this.traverse(child);
 		}
-
-		gl.uniform4f(this.colorUniform, lastColor[0], lastColor[1], lastColor[2], lastColor[3]);
 
 		mat4.copy(this.modelMatrix, this.matrixStack.pop());
 	}
@@ -83,7 +108,6 @@ export class Scenegraph {
 
 		gl.uniformMatrix4fv(this.projectionMatrixUniform, false, this.projectionMatrix);
 		gl.uniformMatrix4fv(this.viewMatrixUniform, false, this.viewMatrix);
-		gl.uniform4f(this.colorUniform, 0.7, 0.7, 0.7, 1.0);
 
 		this.traverse(this.root);
 	}

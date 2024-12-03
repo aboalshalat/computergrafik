@@ -1,5 +1,8 @@
-import vertex from "./1_shaders/vertex.glsl";
-import fragment from "./1_shaders/fragment.glsl";
+//import vertex from "./1_shaders/vertex.glsl";
+//import fragment from "./1_shaders/fragment.glsl";
+
+import vertex from "./4_phong_shader/phong_vertex.glsl";
+import fragment from "./4_phong_shader/phong_fragment.glsl";
 
 /**
  * A singleton class that provides a WebGL2 context and shader program.
@@ -47,6 +50,19 @@ class WebGL2 {
         // this.gl.SHADING_LANGUAGE returns the shading language version
         console.log(this.gl.getParameter(this.gl.VERSION));
         console.log(this.gl.getParameter(this.gl.SHADING_LANGUAGE_VERSION));
+
+        const activeAttributes = this.gl.getProgramParameter(this.shaderProgram, this.gl.ACTIVE_ATTRIBUTES);
+        console.log("Number of active attributes:", activeAttributes);
+
+        // Get details about each active attribute
+        for (let i = 0; i < activeAttributes; i++) {
+            const attributeInfo = this.gl.getActiveAttrib(this.shaderProgram, i);
+            console.log("Attribute Info:", {
+                name: attributeInfo.name,
+                size: attributeInfo.size,
+                type: attributeInfo.type
+            });
+        }
     }
 
     /**

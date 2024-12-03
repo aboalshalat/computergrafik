@@ -1,7 +1,8 @@
 import { mat4, vec4 } from "gl-matrix";
 import { gl, shaderProgram } from "../webgl2";
+import { SGNode } from "../2_scenegraph/sgnode";
 
-export class Light {
+export class Light extends SGNode {
     position: vec4;
     worldposition: vec4;
     ambient: vec4;
@@ -15,6 +16,7 @@ export class Light {
 
 
     constructor(position:vec4, ambient:vec4, diffuse:vec4, specular:vec4) {
+        super();
 
         this.position = vec4.set(vec4.create(), position[0], position[1], position[2], position[3]);
         this.worldposition = vec4.clone(this.position);

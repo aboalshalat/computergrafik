@@ -14,12 +14,12 @@ uniform vec4 uMaterialSpecular;
 uniform float uMaterialShininess;
 
 in vec3 vVertexPos;
-in vec3 vNormalPos;
+in vec3 vNormalVec;
 
 out vec4 outFragColor;
 
 void main(void) {
-    vec3 N = normalize(vNormalPos);
+    vec3 N = normalize(vNormalVec);
     vec4 emissiv = uMaterialEmission;
     vec4 ambient = uMaterialAmbient * uLightAmbient;
     vec3 Z = vec3(0.0, 0.0, 1.0); // Richtung eines infiniten Augenpunktes (normalisiert)
@@ -37,4 +37,5 @@ void main(void) {
     }
     
     outFragColor = emissiv + ambient + specular;
+    outFragColor = vec4(vNormalVec[0] / vNormalVec[0], 1.0, 1.0, 1.0);
 }

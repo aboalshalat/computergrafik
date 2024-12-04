@@ -3,6 +3,7 @@ import { SGNode } from "./sgnode";
 import { gl, shaderProgram } from "../webgl2";
 import { MatrixStack } from "./matrixstack";
 import "../3_shapes/viewport_manager";
+import { Light } from "../4_material_light/light";
 
 /**
  * Represents a scenegraph that can be traversed and drawn.
@@ -17,12 +18,6 @@ export class Scenegraph {
 	private readonly modelMatrixUniform: WebGLUniformLocation;
     private readonly viewMatrixUniform: WebGLUniformLocation;
 	private readonly normalMatrixUniform: WebGLUniformLocation;
-
-	private readonly materialEmissionUniform: WebGLUniformLocation;
-	private readonly materialAmbientUniform: WebGLUniformLocation;
-	private readonly materialDiffuseUniform: WebGLUniformLocation;
-	private readonly materialSpecularUniform: WebGLUniformLocation;
-	private readonly materialShininessUniform: WebGLUniformLocation;
 
     private readonly projectionMatrix: mat4;
     private readonly modelMatrix: mat4;
@@ -42,12 +37,6 @@ export class Scenegraph {
         this.modelMatrixUniform = gl.getUniformLocation(shaderProgram, "uModelMatrix");
 		this.viewMatrixUniform = gl.getUniformLocation(shaderProgram, "uViewMatrix");
 		this.normalMatrixUniform = gl.getUniformLocation(shaderProgram, "uNormalMatrix");
-
-		this.materialEmissionUniform = gl.getUniformLocation(shaderProgram, "uMaterialEmission");
-		this.materialAmbientUniform = gl.getUniformLocation(shaderProgram, "uMaterialAmbient");
-		this.materialDiffuseUniform = gl.getUniformLocation(shaderProgram, "uMaterialDiffuse");
-		this.materialSpecularUniform = gl.getUniformLocation(shaderProgram, "uMaterialSpecular");
-		this.materialShininessUniform = gl.getUniformLocation(shaderProgram, "uMaterialShininess");
 
         this.projectionMatrix = mat4.create();
         this.modelMatrix = mat4.create();
@@ -69,24 +58,18 @@ export class Scenegraph {
 			viewMatrixValues[8], viewMatrixValues[9], viewMatrixValues[10], viewMatrixValues[11],
 			viewMatrixValues[12], viewMatrixValues[13], viewMatrixValues[14], viewMatrixValues[15]);
 
-		mat3.fromMat4(this.normalMatrix, mat4.multiply(mat4.create(), this.viewMatrix, this.modelMatrix));
-		mat3.invert(this.normalMatrix, this.normalMatrix);
-		mat3.transpose(this.normalMatrix, this.normalMatrix);
+		const modelViewMatrix = mat4.multiply(mat4.create(), this.viewMatrix, this.modelMatrix);
+		mat3.fromMat4(this.normalMatrix, modelViewMatrix);
 
-		gl.uniformMatrix3fv(this.normalMatrixUniform, false, this.normalMatrix);
-
-		const materialEmission = node.getMaterialEmission();
-		const materialAmbient = node.getMaterialAmbient();
-		const materialDiffuse = node.getMaterialDiffuse();
-		const materialSpecular = node.getMaterialSpecular();
-		const materialShininess = node.getMaterialShininess();
-
-		gl.uniform4fv(this.materialEmissionUniform, materialEmission);
-		gl.uniform4fv(this.materialAmbientUniform, materialAmbient);
-		gl.uniform4fv(this.materialDiffuseUniform, materialDiffuse);
-		gl.uniform4fv(this.materialSpecularUniform, materialSpecular);
-		gl.uniform1f(this.materialShininessUniform, materialShininess);
-
+		if(node instanceof Light){
+			node.updatePosition(modelViewMatrix);
+		}
+		else{
+			mat3.invert(this.normalMatrix, this.normalMatrix);
+			mat3.transpose(this.normalMatrix, this.normalMatrix);
+	
+			gl.uniformMatrix3fv(this.normalMatrixUniform, false, this.normalMatrix);
+		}
 		node.draw();
 
 		for (const child of node.getChildren()) {

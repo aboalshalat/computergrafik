@@ -7,6 +7,7 @@ import { Orbit } from "./orbit";
 import { Camera } from "../3_shapes/camera";
 import { SGNode } from "./sgnode";
 import { Light } from "../4_material_light/light";
+import { Material } from "../4_material_light/material";
 
 /**
  * Represents a scene to be rendered in WebGL.
@@ -48,7 +49,7 @@ export class Scene {
         this.camera.translate(0, 0, 2);
         this.keyboard = new KeyboardControls(this.camera);
         this.root = new SGNode();
-        this.light = new Light(vec4.fromValues(0, 0, 0.0, 1.0), vec4.fromValues(1.0, 1.0, 1.0, 1.0), vec4.fromValues(1.0, 1.0, 1.0, 1.0), vec4.fromValues(1.0, 1.0, 1.0, 1.0));
+        this.light = new Light(vec4.fromValues(0.0, 0, 0.0, 1.0), vec4.fromValues(1.0, 1.0, 1.0, 1.0), vec4.fromValues(1.0, 1.0, 1.0, 1.0), vec4.fromValues(1.0, 1.0, 1.0, 1.0));
 
         this.root.addChild(this.camera);
         this.root.addChild(this.keyboard);
@@ -56,16 +57,24 @@ export class Scene {
 
         this.keyboard.addChild(this.sonnenOrbit);
 
-        this.sonnenOrbit.addChild(this.sonne);
+        const goldMaterial = new Material(vec4.fromValues(.75, .61, .23, 1.0), vec4.fromValues(.25, .20, .07, 1.0), vec4.fromValues(.75, .61, .23, 1.0), vec4.fromValues(.63, .56, .37, 1.0), 51.2);
+        this.sonnenOrbit.addChild(goldMaterial);
+        goldMaterial.addChild(this.sonne);
         this.sonnenOrbit.addChild(this.erdOrbit);
         this.sonnenOrbit.addChild(this.marsOrbit);
 
-        this.erdOrbit.addChild(this.erde);
+        const jadeMaterial = new Material(vec4.fromValues(0, 0, 0, 0), vec4.fromValues(.14, .22, .16, 0.9), vec4.fromValues(.54, .89, .63, 0.9), vec4.fromValues(.32, .32, .32, 0.9), 12.8);
+        this.erdOrbit.addChild(jadeMaterial);
+        jadeMaterial.addChild(this.erde);   
         this.erdOrbit.addChild(this.mondOrbit);
 
-        this.mondOrbit.addChild(this.mond);
+        const silberMaterial = new Material(vec4.fromValues(0, 0, 0, 0), vec4.fromValues(.19, .19, .19, 1.0), vec4.fromValues(.51, .51, .51, 1.0), vec4.fromValues(.51, .51, .51, 1.0), 51.2);
+        this.mondOrbit.addChild(silberMaterial);
+        silberMaterial.addChild(this.mond);
         
-        this.marsOrbit.addChild(this.mars);
+        const poliertesBronzeMaterial = new Material(vec4.fromValues(0, 0, 0, 0), vec4.fromValues(.25, .15, .06, 1.0), vec4.fromValues(.40, .24, .10, 1.0), vec4.fromValues(.77, .46, .20, 1.0), 76.8);
+        this.marsOrbit.addChild(poliertesBronzeMaterial);
+        poliertesBronzeMaterial.addChild(this.mars);
 
         this.scenegraph = new Scenegraph(this.root);
     }

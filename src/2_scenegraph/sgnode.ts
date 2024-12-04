@@ -8,38 +8,9 @@ export class SGNode {
   protected transform: mat4;
   protected color: vec4;
 
-  private materialEmission: vec4;
-  private materialAmbient: vec4;
-  private materialDiffuse: vec4;
-  private materialSpecular: vec4;
-  private materialShininess: number;
-
-  constructor(materialEmission: vec4 = vec4.fromValues(1.0, 1.0, 1.0, 1.0), materialAmbient: vec4 = vec4.fromValues(1.0, 1.0, 1.0, 1.0), 
-              materialDiffuse: vec4 = vec4.fromValues(1.0, 1.0, 1.0, 1.0), materialSpecular: vec4 = vec4.fromValues(1.0, 1.0, 1.0, 1.0), materialShininess = 1.0) {
+  constructor() {
     this.children = [];
     this.transform = mat4.create();
-
-    this.materialEmission = materialEmission;
-    this.materialAmbient = materialAmbient;
-    this.materialDiffuse = materialDiffuse;
-    this.materialSpecular = materialSpecular;
-    this.materialShininess = materialShininess;
-  }
-
-  getMaterialEmission(): vec4 {
-    return this.materialEmission;
-  }
-  getMaterialAmbient(): vec4 {
-    return this.materialAmbient;
-  }
-  getMaterialDiffuse(): vec4 {
-    return this.materialDiffuse;
-  }
-  getMaterialSpecular(): vec4 {
-    return this.materialSpecular;
-  }
-  getMaterialShininess(): number {
-    return this.materialShininess;
   }
 
   rotateX(rotation: number): void{

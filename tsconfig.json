@@ -1,12 +1,17 @@
 {
     "compilerOptions": {
-        "outDir": "./dist/",
-        "sourceMap": true,
+        "target": "ES2015",
+        "module": "commonjs",
         "noImplicitAny": true,
-        "module": "CommonJS",
-        "target": "es6",
-        "moduleResolution": "node"
+        "removeComments": true,
+        "preserveConstEnums": true,
+        "sourceMap": true
     },
-    "include": ["src/**/*"],
-    "exclude": ["node_modules", "**/*.spec.ts"]
+    "include": [
+        "src/**/*", "assets/**/*" ],
+    "exclude": [
+        "node_modules",
+        "**/*.spec.ts",
+        "./-src/shaders/module.d.ts"
+    ]
 }

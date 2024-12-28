@@ -10,11 +10,16 @@ Das Praktikum gilt als bestanden, wenn alle Aufgaben dieses Arbeitsblattes erfol
 
 ### Literatur
 
-https://webgl2fundamentals.org/webgl/lessons/webgl-3d-textures.html Benötigte Ausstattung
-- Ihr Ergebnis aus Aufgabenblatt 4 - Branch pr5 im Git Repository der Veranstaltung (https://git.fh-muenster.de/vclab/cg/cg-wise24)
-- *./assets/* - *./src/texture/* - *./src/gamecontroller/* (optional)
-- Anderungen in ¨ *webpack.config.js* - Anderungen in ¨ *tsconfig.json*
+- https://webgl2fundamentals.org/webgl/lessons/webgl-3d-textures.html 
 
+### Benötigte Ausstattung
+- Ihr Ergebnis aus Aufgabenblatt 4 
+- Branch pr5 im Git Repository der Veranstaltung (https://git.fh-muenster.de/vclab/cg/cg-wise24)
+- *./assets/* - *./src/texture/* - *./src/gamecontroller/* (optional)
+- Änderungen in *tsconfig.json*
+
+
+## Aufgabe P12 - Szene (Vollständiges Sonnensystem)
 | Himmelskörper | Mittlerer Radius des Orbits [Mio. km] | Durchmesser | Neigung des Orbits | Neigung des Äquators zum Orbit | Zentralkörper | Umlaufperiode [Tage] | Rotationsperiode [Tage] |
 |-------------|------------------------|---------|------------|-----------------|-------------|--------|--------------|
 | Neptun      | 4500                   | 49500   | 1,77&deg;      | 29,58&deg;          | Sonne       | 60152  | 0,80         |
@@ -28,7 +33,6 @@ https://webgl2fundamentals.org/webgl/lessons/webgl-3d-textures.html Benötigte A
 | Mond        | 0,384                  | 3476    | 5,145&deg;     | 1,54&deg;           | Erde        | 27,32  | 27,32        |
 | Sonne       | 0                      | 1392000 |   0&deg;       | 7,25&deg;           | Sonne       | 0      | 25,38        |
 
-## Aufgabe P12 - Szene (Vollständiges Sonnensystem)
 
 Vervollständigen Sie Ihr Sonnensystem auf Basis der obigen Tabelle. Dies sollte schnell gemacht sein, wenn Sie durchgehend sinnvoll objektorientiert gearbeitet haben, indem sie Objekte mit gleichen Eigenschaften in Klassen zusammengefasst haben. Andernfalls erhalten Sie nun die Gelegenheit, Ihre Architektur noch einmal anzupassen und/oder zu überarbeiten. 
 
@@ -47,5 +51,6 @@ Zum Zeichnen der Textur ist der Fragment-Shader anzupassen. Achten Sie darauf, d
 
 ### Aufgabe P14 - Kameraflug (First Person View)
 
-Steuern Sie durch das Sonnensystem wie in einem Raumschiff. [Optional] Führen Sie die Steuerung mit einem Gamecontroller durch.
+Steuern Sie durch das Sonnensystem wie in einem Raumschiff. 
 >**Hinweis**: Nun ist es wichtig, dass die Kamera Matrix invertiert wird, bevor sie an den Shader übergeben wird, so dass der Ursprung in der Kamera liegt und nicht in der Mitte des Universums.
+>**Optional**: Führen Sie die Steuerung mit einem Gamecontroller durch.

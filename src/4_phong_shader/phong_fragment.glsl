@@ -37,7 +37,7 @@ void main(void) {
     if (a > 0.0) { //Lichtwinkel kleiner 90° -> Sichtbarer Glanz
         diffus = a * uMaterialDiffuse * uLightDiffuse;
         //float specLight = pow(max(dot(R, Z), 0.0), uMaterialShininess); //je kleiner der Winkel von reflektion zum betrachter, desto höher der Glanz-Effekt
-        float specLight = pow(max(dot(N, H), 0.0), uMaterialShininess);
+        float specLight = pow(max(dot(N, H), 0.0), uMaterialShininess); //Winkel von H und N ist eine Annäherung an R und A
         specular = vec4(vec3(specLight), 1.0) * uMaterialSpecular * uLightSpecular; //Glanz des Objektes
     }
     

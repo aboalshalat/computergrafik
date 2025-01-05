@@ -37,7 +37,7 @@ export class Scene {
         this.erde.setColor(vec4.fromValues(0.1, 0.8, 0.1, 1.0));
         this.erdOrbit = new Orbit(0.5, 0.0, 365);
 
-        this.mond = new Orb(0.05, 1.54, 27.32);
+        this.mond = new Orb(0.05, 1.54, 27.32, false);
         this.mond.setColor(vec4.fromValues(0.6, 0.6, 0.6, 1.0));
         this.mondOrbit = new Orbit(0.15, 5.145, 27.32);
 
@@ -55,6 +55,7 @@ export class Scene {
         this.root.addChild(this.keyboard);
         this.root.addChild(this.light);
 
+        const cuboid = new Cuboid(vec3.create(), 0.5, 0.5, 0.5);
         this.keyboard.addChild(this.sonnenOrbit);
 
         const goldMaterial = new Material(vec4.fromValues(.75, .61, .23, 1.0), vec4.fromValues(.25, .20, .07, 1.0), vec4.fromValues(.75, .61, .23, 1.0), vec4.fromValues(.63, .56, .37, 1.0), 51.2);

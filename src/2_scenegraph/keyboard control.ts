@@ -3,6 +3,8 @@ import { SGNode } from "./sgnode";
 import { Camera } from "../3_shapes/camera";
 
 const zoomSteps = 5; 
+const moveSteps = 0.05;
+const rotateSteps = 0.1;
 
 export class KeyboardControls extends SGNode {
     private keyCallback: (key: string) => void;
@@ -30,20 +32,16 @@ export class KeyboardControls extends SGNode {
         const rotation: mat4 = mat4.create();
         switch(event.key){
             case "ArrowLeft":
-                mat4.fromRotation(rotation, -0.1, vec3.fromValues(0, 1, 0));
-                mat4.multiply(this.transform, this.transform, rotation);
+                this.rotateY(rotateSteps);
                 break;
             case "ArrowRight":
-                mat4.fromRotation(rotation, 0.1, vec3.fromValues(0, 1, 0));
-                mat4.multiply(this.transform, this.transform, rotation);
+                this.rotateY(-rotateSteps);
                 break;
             case "ArrowUp":
-                mat4.fromRotation(rotation, -0.1, vec3.fromValues(1, 0, 0));
-                mat4.multiply(this.transform, this.transform, rotation);
+                this.rotateX(rotateSteps);
                 break;
             case "ArrowDown":
-                mat4.fromRotation(rotation, 0.1, vec3.fromValues(1, 0, 0));
-                mat4.multiply(this.transform, this.transform, rotation);
+                this.rotateX(-rotateSteps);
                 break;
             case "+":
                 if(this.camera){
@@ -54,6 +52,22 @@ export class KeyboardControls extends SGNode {
                 if(this.camera){
                     this.camera.zoom(-zoomSteps);
                 }
+                break;
+            case "w":
+            case "W":
+                this.translate(0, 0, -moveSteps);
+                break;
+            case "s":
+            case "S":
+                this.translate(0, 0, moveSteps);
+                break;
+            case "a":
+            case "A":
+                this.translate(-moveSteps, 0, 0);
+                break;
+            case "d":
+            case "D":
+                this.translate(moveSteps, 0, 0);
                 break;
         }
     }

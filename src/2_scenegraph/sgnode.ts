@@ -82,6 +82,6 @@ export class SGNode {
   /**
    * Draws this node and its children.
   */
-  draw(): void {
+  draw(globalTransformation: mat4): void {
   }
 }

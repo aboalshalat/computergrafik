@@ -1,6 +1,5 @@
-import { Scene } from "./1_scene/scene";
+import { Scene } from "./2_scenegraph/scene";
 import * as Stats from "stats.js";
-import { Keyboard } from "./1_controls/keyboard";
 
 /**
  * Represents an animated scene.
@@ -8,7 +7,6 @@ import { Keyboard } from "./1_controls/keyboard";
 class AnimatedScene {
     private stats: Stats;
     private scene: Scene;
-    private keyboard: Keyboard;
 
     /**
      * Initializes a new instance of the AnimatedScene class.
@@ -22,25 +20,6 @@ class AnimatedScene {
         document.body.appendChild(this.stats.dom);
         
         this.scene = new Scene();
-        this.keyboard = new Keyboard((key) => this.keyHandler(key));
-
-    }
-
-    public keyHandler(key: string){
-        switch(key){
-            case "ArrowLeft":
-                this.scene.rotateY(-0.1);
-                break;
-            case "ArrowRight":
-                this.scene.rotateY(0.1);
-                break;
-            case "ArrowUp":
-                this.scene.rotateX(-0.1);
-                break;
-            case "ArrowDown":
-                this.scene.rotateX(0.1);
-                break;
-        }
     }
     
     public draw() {

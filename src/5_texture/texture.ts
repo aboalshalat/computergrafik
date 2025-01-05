@@ -1,17 +1,19 @@
+import { SGNode } from "../2_scenegraph/sgnode";
 import { gl, shaderProgram } from "../webgl2";
 //Beispiel Laden von jpg
 //import myImage from '../../assets/earth.jpg'
 //let texture = new Texture(myImage)
 
-export class Texture {
+export class Texture extends SGNode {
 	public texture: WebGLTexture;
 	public image: HTMLImageElement;
 
     constructor(src: string) {
-       
+        super();
         this.texture = gl.createTexture();
 
         this.image = new Image();
+        
         this.image.src = src;
         this.image.onload =  () => {
             Texture.loadTexture(this.image, this.texture);
@@ -23,7 +25,7 @@ export class Texture {
     }
 
     private static loadTexture(image:TexImageSource, texture:WebGLTexture) {
-       
+
         gl.bindTexture(gl.TEXTURE_2D, texture);
         gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
         gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST);

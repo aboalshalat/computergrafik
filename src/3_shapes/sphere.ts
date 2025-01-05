@@ -32,11 +32,14 @@ export class Sphere extends SGNode {
     private vertexData: Array<number> = [];
     private indexData: Array<number> = [];
     private normalData: Array<number> = [];
+    private textureCordData: Array<number> = [];
     private vertexBuffer: WebGLBuffer; // VBO (Vertex Buffer Object)
     private indexBuffer: WebGLBuffer; // IBO (Index Buffer Object)
     private normalVecBuffer: WebGLBuffer;
+    private textureCordBuffer: WebGLBuffer;
     private vertexPosAttribute: number;
     private normalVecAttribute: number;
+    private textureCordAttribute: number;
 
     constructor(radius: number) {
         super();
@@ -61,6 +64,9 @@ export class Sphere extends SGNode {
                 this.normalData.push(x);
                 this.normalData.push(y);
                 this.normalData.push(z);
+
+                this.textureCordData.push(phi / 2 / Math.PI);
+                this.textureCordData.push(theta / Math.PI);
             }
         }
 
@@ -84,6 +90,9 @@ export class Sphere extends SGNode {
 
         this.normalVecAttribute = gl.getAttribLocation(shaderProgram, "aNormalVec");
         gl.enableVertexAttribArray(this.normalVecAttribute);
+
+        this.textureCordAttribute = gl.getAttribLocation(shaderProgram, "aTextureCord");
+        gl.enableVertexAttribArray(this.textureCordAttribute);
        
         this.initBuffers();
     }
@@ -101,6 +110,10 @@ export class Sphere extends SGNode {
         gl.bindBuffer(gl.ARRAY_BUFFER, this.normalVecBuffer);
         gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(this.normalData), gl.STATIC_DRAW);
 
+        this.textureCordBuffer = gl.createBuffer();
+        gl.bindBuffer(gl.ARRAY_BUFFER, this.textureCordBuffer);
+        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(this.textureCordData), gl.STATIC_DRAW);
+
     }
 
     draw() {
@@ -111,6 +124,9 @@ export class Sphere extends SGNode {
 
         gl.bindBuffer(gl.ARRAY_BUFFER, this.normalVecBuffer);
         gl.vertexAttribPointer(this.normalVecAttribute, 3, gl.FLOAT, false, 0, 0);
+
+        gl.bindBuffer(gl.ARRAY_BUFFER, this.textureCordBuffer);
+        gl.vertexAttribPointer(this.textureCordAttribute, 2, gl.FLOAT, false, 0, 0);
 
         gl.drawElements(gl.TRIANGLE_STRIP, this.indexData.length, gl.UNSIGNED_SHORT, 0);
     }

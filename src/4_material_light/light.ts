@@ -37,7 +37,6 @@ export class Light extends SGNode {
     }
 
     updatePosition(mvMatrix: mat4) {
-
         mat4.mul(this.worldposition as mat4, mvMatrix, this.position as mat4);
 
         if (this.isDirectionalLight) {

@@ -13,8 +13,11 @@ uniform vec4 uMaterialDiffuse;
 uniform vec4 uMaterialSpecular;
 uniform float uMaterialShininess;
 
+uniform sampler2D uSampler;
+
 in vec3 vVertexPos;
 in vec3 vNormalVec;
+in vec2 vTextureCord;
 
 out vec4 outFragColor;
 
@@ -41,6 +44,10 @@ void main(void) {
         specular = vec4(vec3(specLight), 1.0) * uMaterialSpecular * uLightSpecular; //Glanz des Objektes
     }
     
-    outFragColor = emissiv + ambient + specular + diffus;
+    vec4 textureColor = texture(uSampler, vTextureCord);
+    //outFragColor = emissiv + ambient + specular + diffus;
+    outFragColor = textureColor + emissiv + ambient + specular + diffus;
+    //outFragColor = vec4(vTextureCord.x, vTextureCord.y, 0.0, 1.0);
+    
     //outFragColor = vec4(vNormalVec, 1.0);
 }

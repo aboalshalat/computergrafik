@@ -2,7 +2,7 @@ const path = require('path');
 
 //< create entry file list
 const glob = require('glob');
-let files = glob.sync('./src/2_scenegraph/index.ts');
+let files = glob.sync('./src/index.ts');
 files.push(path.resolve(__dirname, './src/index.html'),);
 //>
 

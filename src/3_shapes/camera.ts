@@ -27,7 +27,6 @@ export class Camera extends SGNode {
         this.viewMatrix = mat4.create();
 
         mat4.perspective(this.projectionMatrix, this.fov, window.innerWidth / window.innerHeight, this.near, this.far);
-        mat4.invert(this.viewMatrix, this.getTransformation());
     }
 
     zoom(delta: number){
@@ -36,8 +35,8 @@ export class Camera extends SGNode {
         mat4.perspective(this.projectionMatrix, this.fov, window.innerWidth / window.innerHeight, this.near, this.far);
     }
 
-    draw(){
-        mat4.invert(this.viewMatrix, this.getTransformation());
+    draw(globalTransformation: mat4){
+        mat4.invert(this.viewMatrix, globalTransformation);
         this.zoom(0);
 
         gl.uniformMatrix4fv(this.projectionMatrixUniform, false, this.projectionMatrix);

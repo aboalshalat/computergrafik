@@ -22,8 +22,8 @@ export class Orbit extends SGNode {
         this.orbitAchse = vec3.fromValues(Math.sin(-neigung / 180 * Math.PI), Math.cos(neigung / 180 * Math.PI), 0);
     }
 
-    draw(){
-        super.draw();
+    draw(globalTransformation: mat4){
+        super.draw(globalTransformation);
         const time = performance.now();
         const delta = time - this.lastUpdate;
         const timeFactor = delta / 1000;

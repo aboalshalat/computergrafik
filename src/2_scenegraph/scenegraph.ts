@@ -44,6 +44,8 @@ export class Scenegraph {
 		this.normalMatrix = mat3.create();
 
 		this.matrixStack = new MatrixStack();
+
+		mat4.identity(this.viewMatrix);
 	}
 
 	traverse(node: SGNode): void {
@@ -70,7 +72,7 @@ export class Scenegraph {
 	
 			gl.uniformMatrix3fv(this.normalMatrixUniform, false, this.normalMatrix);
 		}
-		node.draw();
+		node.draw(this.modelMatrix);
 
 		for (const child of node.getChildren()) {
 			this.traverse(child);

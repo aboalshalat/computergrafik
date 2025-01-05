@@ -26,8 +26,8 @@ export class Orb extends SGNode {
         this.rotateZ(this.neigung / 360 * 2 * Math.PI);
     }
 
-    public draw(): void {
-        super.draw();
+    public draw(globalTransformation: mat4): void {
+        super.draw(globalTransformation);
         const time = performance.now();
         const delta = time - this.lastUpdate;
         const timeFactor = delta / 1000;

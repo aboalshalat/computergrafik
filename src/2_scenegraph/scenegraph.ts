@@ -1,4 +1,9 @@
+import { mat3, mat4, vec4 } from "gl-matrix";
 import { SGNode } from "./sgnode";
+import { gl, shaderProgram } from "../webgl2";
+import { MatrixStack } from "./matrixstack";
+import "../3_shapes/viewport_manager";
+import { Light } from "../4_material_light/light";
 
 /**
  * Represents a scenegraph that can be traversed and drawn.
@@ -7,50 +12,87 @@ export class Scenegraph {
 	private root: SGNode;
 	private logStrings: string[] = [];
 
+	private readonly matrixStack: MatrixStack;
+
+    private readonly projectionMatrixUniform: WebGLUniformLocation;
+	private readonly modelMatrixUniform: WebGLUniformLocation;
+    private readonly viewMatrixUniform: WebGLUniformLocation;
+	private readonly normalMatrixUniform: WebGLUniformLocation;
+
+    private readonly projectionMatrix: mat4;
+    private readonly modelMatrix: mat4;
+	private readonly viewMatrix: mat4;
+	private readonly normalMatrix: mat3;
+
 	/**
 	 * Creates a new scenegraph with the given root node.
 	 * @param rootNode The root node of the scenegraph.
 	 */
 	constructor(rootNode: SGNode) {
 		this.root = rootNode;
+
+        gl.viewport(0, 0, gl.canvas.width, gl.canvas.height);
+
+        this.projectionMatrixUniform = gl.getUniformLocation(shaderProgram, "uProjectionMatrix");
+        this.modelMatrixUniform = gl.getUniformLocation(shaderProgram, "uModelMatrix");
+		this.viewMatrixUniform = gl.getUniformLocation(shaderProgram, "uViewMatrix");
+		this.normalMatrixUniform = gl.getUniformLocation(shaderProgram, "uNormalMatrix");
+
+        this.projectionMatrix = mat4.create();
+        this.modelMatrix = mat4.create();
+		this.viewMatrix = mat4.create();
+		this.normalMatrix = mat3.create();
+
+		this.matrixStack = new MatrixStack();
 	}
 
-	/**
-	 * Traverses the given node and its children, logging the traversal to the logStrings array.
-	 * @param node The node to traverse.
-	 */
 	traverse(node: SGNode): void {
+		this.matrixStack.push(this.modelMatrix);
 
-		this.logStrings.push("{");
-		
-		const traverse: string = node.draw()+ ",";
+		mat4.multiply(this.modelMatrix, this.modelMatrix, node.getTransformation());
+        gl.uniformMatrix4fv(this.modelMatrixUniform, false, this.modelMatrix);
 
-		this.logStrings.push(traverse);
+		const viewMatrixValues = gl.getUniform(shaderProgram, this.viewMatrixUniform) as Float32Array;
+		mat4.set(this.viewMatrix, viewMatrixValues[0], viewMatrixValues[1], viewMatrixValues[2], viewMatrixValues[3],
+			viewMatrixValues[4], viewMatrixValues[5], viewMatrixValues[6], viewMatrixValues[7],
+			viewMatrixValues[8], viewMatrixValues[9], viewMatrixValues[10], viewMatrixValues[11],
+			viewMatrixValues[12], viewMatrixValues[13], viewMatrixValues[14], viewMatrixValues[15]);
 
-		this.logStrings.push("[");
+		const modelViewMatrix = mat4.multiply(mat4.create(), this.viewMatrix, this.modelMatrix);
+		mat3.fromMat4(this.normalMatrix, modelViewMatrix);
+
+		if(node instanceof Light){
+			node.updatePosition(modelViewMatrix);
+		}
+		else{
+			mat3.invert(this.normalMatrix, this.normalMatrix);
+			mat3.transpose(this.normalMatrix, this.normalMatrix);
+	
+			gl.uniformMatrix3fv(this.normalMatrixUniform, false, this.normalMatrix);
+		}
+		node.draw();
 
 		for (const child of node.getChildren()) {
 			this.traverse(child);
 		}
 
-		this.logStrings.push("]");
-
-		this.logStrings.push("}");
+		mat4.copy(this.modelMatrix, this.matrixStack.pop());
 	}
 
 	/**
 	 * Draws the scenegraph by traversing it and logging the traversal to the console.
 	 */
 	draw(): void {
-		this.logStrings = [];
+        gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
 
-		console.log("Zeichne Szenegraph:");
-		console.log("Bspl: {Knoten,[{Kind,[]}]}");
+        mat4.identity(this.projectionMatrix);
+        //mat4.identity(this.modelMatrix);
+		mat4.identity(this.viewMatrix);
+
+		gl.uniformMatrix4fv(this.projectionMatrixUniform, false, this.projectionMatrix);
+		gl.uniformMatrix4fv(this.viewMatrixUniform, false, this.viewMatrix);
 
 		this.traverse(this.root);
-
-		console.log(this.toString());
-		console.log("Zeichnen des Szenegraphen abgeschlossen.");
 	}
 
 	/**

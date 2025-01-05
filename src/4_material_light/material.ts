@@ -1,8 +1,9 @@
 import { vec4 } from "gl-matrix";
 import { gl, shaderProgram, } from "../webgl2";
+import { SGNode } from "../2_scenegraph/sgnode";
 
 
-export class Material {
+export class Material extends SGNode {
     emission:vec4;
     ambient: vec4;
     diffuse: vec4;
@@ -17,6 +18,8 @@ export class Material {
 
 
     constructor(emission:vec4, ambient:vec4, diffuse:vec4, specular:vec4, shininess:number) {
+        super();
+        
         this.emission = emission;
         this.ambient = ambient;
         this.diffuse = diffuse;

@@ -22,65 +22,91 @@ export class Scene {
     private readonly camera: Camera;
     private readonly light: Light;
 
-    private readonly sonne: Orb;
-    private readonly sonnenOrbit: Orbit;
-    private readonly erde: Orb;
-    private readonly erdOrbit: Orbit;
-    private readonly mond: Orb;
-    private readonly mondOrbit: Orbit;
-    private readonly mars: Orb;
-    private readonly marsOrbit: Orbit;
-
     public constructor() {
-        this.sonne = new Orb(0.3, 7.25, 25.38);
-        this.sonne.setColor(vec4.fromValues(1.0, 0.8, 0.0, 1.0));
-        this.sonnenOrbit = new Orbit(0, 0, 0);
+        const sonne = new Orb(139200, 7.25, 25.38);
+        const sonnenOrbit = new Orbit(0, 0, 0);
 
-        this.erde = new Orb(0.15, 23.45, 1);
-        this.erde.setColor(vec4.fromValues(0.1, 0.8, 0.1, 1.0));
-        this.erdOrbit = new Orbit(0.5, 0.0, 365);
+        const erde = new Orb(12800, 23.45, 1);
+        const erdOrbit = new Orbit(150000, 0.0, 365);
 
-        this.mond = new Orb(0.05, 1.54, 27.32, false);
-        this.mond.setColor(vec4.fromValues(0.6, 0.6, 0.6, 1.0));
-        this.mondOrbit = new Orbit(0.15, 5.145, 27.32);
+        const mond = new Orb(3476, 1.54, 27.32, false);
+        const mondOrbit = new Orbit(3840, 5.145, 27.32);
 
-        this.mars = new Orb(0.08, 25.19, 1.03);
-        this.mars.setColor(vec4.fromValues(1.0, 0.2, 0.2, 1.0));
-        this.marsOrbit = new Orbit(0.8, 1.85, 687);
+        const mars = new Orb(6800, 25.19, 1.03);
+        const marsOrbit = new Orbit(230000, 1.85, 687);
+
+        const neptun = new Orb(49500, 29.58, 0.8);
+        const neptunOrbit = new Orbit(4500000, 1.77, 60152);
+
+        const uranus = new Orb(51100, 97.86, 0.75);
+        const uranusOrbit = new Orbit(2800000, 0.77, 30664);
+
+        const saturn = new Orb(120500, 26.73, 0.43);
+        const saturnOrbit = new Orbit(1400000, 2.48, 10753);
+
+        const jupiter = new Orb(143000, 3.12, 0.41);
+        const jupiterOrbit = new Orbit(800000, 1.04, 4329);
+
+        const venus = new Orb(12100, 177.36, 243);
+        const venusOrbit = new Orbit(110000, 3.4, 226);
+
+        const merkur = new Orb(4900, 0, 58.65);
+        const merkurOrbit = new Orbit(60000, 7, 88);
 
         this.camera = new Camera(0.1, 100);
         this.keyboard = new KeyboardControls(this.camera);
         this.keyboard.translate(0, 0, 2);
-        this.root = new SGNode();
+        
         this.light = new Light(vec4.fromValues(0.0, 0, 0.0, 1.0), vec4.fromValues(1.0, 1.0, 1.0, 1.0), vec4.fromValues(1.0, 1.0, 1.0, 1.0), vec4.fromValues(1.0, 1.0, 1.0, 1.0));
 
+        this.root = new SGNode();
         this.root.addChild(this.keyboard);
-        this.root.addChild(this.sonnenOrbit);
         this.root.addChild(this.light);
+        this.root.addChild(sonnenOrbit);
 
-        const cuboid = new Cuboid(vec3.create(), 0.5, 0.5, 0.5);
         this.keyboard.addChild(this.camera);
 
+        //const cuboid = new Cuboid(vec3.create(), 0.5, 0.5, 0.5);
+
         const goldMaterial = new Material(vec4.fromValues(.75, .61, .23, 1.0), vec4.fromValues(.25, .20, .07, 1.0), vec4.fromValues(.75, .61, .23, 1.0), vec4.fromValues(.63, .56, .37, 1.0), 51.2);
-        this.sonnenOrbit.addChild(goldMaterial);
-        goldMaterial.addChild(this.sonne);
-        this.sonnenOrbit.addChild(this.erdOrbit);
-        this.sonnenOrbit.addChild(this.marsOrbit);
+        sonnenOrbit.addChild(goldMaterial);
+        goldMaterial.addChild(sonne);
+
+        sonnenOrbit.addChild(erdOrbit);
+        sonnenOrbit.addChild(marsOrbit);
+        sonnenOrbit.addChild(jupiterOrbit);
+        sonnenOrbit.addChild(merkurOrbit);
+        sonnenOrbit.addChild(venusOrbit);
+        sonnenOrbit.addChild(saturnOrbit);
+        sonnenOrbit.addChild(uranusOrbit);
+        sonnenOrbit.addChild(neptunOrbit);  
 
         const erdeTextur = new Texture(myImage);
         const jadeMaterial = new Material(vec4.fromValues(0, 0, 0, 0), vec4.fromValues(.14, .22, .16, 0.9), vec4.fromValues(.54, .89, .63, 0.9), vec4.fromValues(.32, .32, .32, 0.9), 12.8);
-        this.erdOrbit.addChild(erdeTextur);
+        erdOrbit.addChild(erdeTextur);
         erdeTextur.addChild(jadeMaterial);
-        jadeMaterial.addChild(this.erde);   
-        this.erdOrbit.addChild(this.mondOrbit);
+        jadeMaterial.addChild(erde);
 
+        erdOrbit.addChild(mondOrbit);
         const silberMaterial = new Material(vec4.fromValues(0, 0, 0, 0), vec4.fromValues(.19, .19, .19, 1.0), vec4.fromValues(.51, .51, .51, 1.0), vec4.fromValues(.51, .51, .51, 1.0), 51.2);
-        this.mondOrbit.addChild(silberMaterial);
-        silberMaterial.addChild(this.mond);
+        mondOrbit.addChild(silberMaterial);
+        silberMaterial.addChild(mond);
         
         const poliertesBronzeMaterial = new Material(vec4.fromValues(0, 0, 0, 0), vec4.fromValues(.25, .15, .06, 1.0), vec4.fromValues(.40, .24, .10, 1.0), vec4.fromValues(.77, .46, .20, 1.0), 76.8);
-        this.marsOrbit.addChild(poliertesBronzeMaterial);
-        poliertesBronzeMaterial.addChild(this.mars);
+        marsOrbit.addChild(poliertesBronzeMaterial);
+        poliertesBronzeMaterial.addChild(mars);
+
+        jupiterOrbit.addChild(jupiter);
+
+        merkurOrbit.addChild(merkur);
+
+        venusOrbit.addChild(venus);
+
+        saturnOrbit.addChild(saturn);
+
+        uranusOrbit.addChild(uranus);
+
+        neptunOrbit.addChild(neptun);
 
         this.scenegraph = new Scenegraph(this.root);
     }

@@ -10,7 +10,7 @@ export class Orbit extends SGNode {
 
     constructor(radius: number, neigung: number, umlaufperiode: number){
         super();
-        this.radius = radius;
+        this.radius = radius / 100000;
         this.neigung = neigung;
         this.umlaufperiode = umlaufperiode;
         

@@ -13,13 +13,13 @@ export class Orb extends SGNode {
 
     constructor(durchmesser: number, neiung: number, rotationsPeridode: number, spherical = true){
         super();
-        this.durchmesser = durchmesser;
+        this.durchmesser = durchmesser / 100000;
         this.neigung = neiung;
         this.rotationsPeriode = rotationsPeridode;
 
         this.lastUpdate = performance.now();
-        this.sphere = new Sphere(durchmesser / 2);
-        this.cuboid = new Cuboid(vec3.fromValues(0, 0, 0), durchmesser, durchmesser, durchmesser);
+        this.sphere = new Sphere(this.durchmesser / 2);
+        this.cuboid = new Cuboid(vec3.fromValues(0, 0, 0), this.durchmesser, this.durchmesser, this.durchmesser);
 
         this.addChild(spherical ? this.sphere : this.cuboid);
 

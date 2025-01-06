@@ -9,12 +9,15 @@ const rotateSteps = 0.1;
 export class KeyboardControls extends SGNode {
     private keyCallback: (key: string) => void;
     private camera: Camera;
+    private keyMap: Map<string, boolean>;
 
     constructor(camera: Camera = null, callback: (key : string) => void = null) {
         super();
         this.camera = camera;
         this.keyCallback = callback;
         document.addEventListener("keydown", this.keyControl.bind(this));
+        document.addEventListener("keyup", this.keyControl.bind(this));
+        this.keyMap = new Map;
     }
 
     /**
@@ -22,53 +25,62 @@ export class KeyboardControls extends SGNode {
      * @param event The KeyboardEvent object representing the keydown event.
      */
     private keyControl(event: KeyboardEvent) {
-        console.log("KeyCode: " + event.key);
+        console.log("KeyCode: " + event.key + " - " + event.type);
+
+        this.keyMap.set(event.key, event.type == "keydown");
 
         if(this.keyCallback){
             this.keyCallback(event.key);
             return;
         }
         
-        const rotation: mat4 = mat4.create();
-        switch(event.key){
-            case "ArrowLeft":
-                this.rotateY(rotateSteps);
-                break;
-            case "ArrowRight":
-                this.rotateY(-rotateSteps);
-                break;
-            case "ArrowUp":
-                this.rotateX(rotateSteps);
-                break;
-            case "ArrowDown":
-                this.rotateX(-rotateSteps);
-                break;
-            case "+":
-                if(this.camera){
-                    this.camera.zoom(zoomSteps);
+
+        this.keyMap.forEach((pressed, key) => {
+            //console.log(": " + pressed + " " + key);
+
+            if(pressed){
+                switch(key){
+                    case "ArrowLeft":
+                        this.rotateY(rotateSteps);
+                        break;
+                    case "ArrowRight":
+                        this.rotateY(-rotateSteps);
+                        break;
+                    case "ArrowUp":
+                        this.rotateX(rotateSteps);
+                        break;
+                    case "ArrowDown":
+                        this.rotateX(-rotateSteps);     
+                        break;
+                    case "+":
+                        if(this.camera){
+                            this.camera.zoom(zoomSteps);
+                        }
+                        break;
+                    case "-":
+                        if(this.camera){
+                            this.camera.zoom(-zoomSteps);
+                        }
+                        break;
+                    case "w":
+                    case "W":
+                        this.translate(0, 0, -moveSteps);
+                        break;
+                    case "s":
+                    case "S":
+                        this.translate(0, 0, moveSteps);
+                        break;
+                    case "a":
+                    case "A":
+                        this.translate(-moveSteps, 0, 0);
+                        break;
+                    case "d":
+                    case "D":
+                        this.translate(moveSteps, 0, 0);
+                        break;
                 }
-                break;
-            case "-":
-                if(this.camera){
-                    this.camera.zoom(-zoomSteps);
-                }
-                break;
-            case "w":
-            case "W":
-                this.translate(0, 0, -moveSteps);
-                break;
-            case "s":
-            case "S":
-                this.translate(0, 0, moveSteps);
-                break;
-            case "a":
-            case "A":
-                this.translate(-moveSteps, 0, 0);
-                break;
-            case "d":
-            case "D":
-                this.translate(moveSteps, 0, 0);
-                break;
-        }
+            }
+        });
+
     }
 }

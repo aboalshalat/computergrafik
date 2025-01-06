@@ -6,7 +6,6 @@ import { mat4, ReadonlyMat4, vec3, vec4 } from "gl-matrix";
 export class SGNode {
   private children: SGNode[];
   protected transform: mat4;
-  protected color: vec4;
 
   constructor() {
     this.children = [];
@@ -27,14 +26,6 @@ export class SGNode {
 
   translate(x: number, y: number, z: number){
     mat4.translate(this.transform, this.transform, vec3.fromValues(x, y, z));
-  }
-
-  getColor(): vec4 {
-    return this.color;
-  }
-
-  setColor(color: vec4): void{
-    this.color = color;
   }
 
   setTransformation(tranform: mat4): void {

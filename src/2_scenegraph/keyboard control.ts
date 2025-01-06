@@ -3,8 +3,8 @@ import { SGNode } from "./sgnode";
 import { Camera } from "../3_shapes/camera";
 
 const zoomSteps = 5; 
-const moveSteps = 0.05;
-const rotateSteps = 0.1;
+const moveSteps = 0.03;
+const rotateSteps = 0.03;
 
 export class KeyboardControls extends SGNode {
     private keyCallback: (key: string) => void;
@@ -33,8 +33,9 @@ export class KeyboardControls extends SGNode {
             this.keyCallback(event.key);
             return;
         }
-        
+    }
 
+    draw(){
         this.keyMap.forEach((pressed, key) => {
             //console.log(": " + pressed + " " + key);
 
@@ -81,6 +82,5 @@ export class KeyboardControls extends SGNode {
                 }
             }
         });
-
     }
 }

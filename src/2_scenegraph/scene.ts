@@ -10,7 +10,15 @@ import { Light } from "../4_material_light/light";
 import { Material } from "../4_material_light/material";
 import { Texture } from "../5_texture/texture";
 
-import myImage from "../../assets/earth.jpg"
+import earthImage from "../../assets/earth.jpg";
+import marsImage from "../../assets/mars.jpg";
+import neptunImage from "../../assets/neptun.jpg";
+import uranusImage from "../../assets/uranus.jpg";
+import merkurImage from "../../assets/merkur.jpg";
+import venusImage from "../../assets/venus.jpg";
+import saturnImage from "../../assets/saturn.jpg";
+import jupiterImage from "../../assets/jupiter.jpg";
+import mondImage from "../../assets/mond.jpg";
 
 /**
  * Represents a scene to be rendered in WebGL.
@@ -30,7 +38,7 @@ export class Scene {
         const erdOrbit = new Orbit(150000, 0.0, 365);
 
         const mond = new Orb(3476, 1.54, 27.32, false);
-        const mondOrbit = new Orbit(3840, 5.145, 27.32);
+        const mondOrbit = new Orbit(3840 * 3, 5.145, 27.32);
 
         const mars = new Orb(6800, 25.19, 1.03);
         const marsOrbit = new Orbit(230000, 1.85, 687);
@@ -81,32 +89,48 @@ export class Scene {
         sonnenOrbit.addChild(uranusOrbit);
         sonnenOrbit.addChild(neptunOrbit);  
 
-        const erdeTextur = new Texture(myImage);
+        const erdeTextur = new Texture(earthImage);
         const jadeMaterial = new Material(vec4.fromValues(0, 0, 0, 0), vec4.fromValues(.14, .22, .16, 0.9), vec4.fromValues(.54, .89, .63, 0.9), vec4.fromValues(.32, .32, .32, 0.9), 12.8);
         erdOrbit.addChild(erdeTextur);
         erdeTextur.addChild(jadeMaterial);
         jadeMaterial.addChild(erde);
 
         erdOrbit.addChild(mondOrbit);
+        const mondTextur = new Texture(mondImage);
         const silberMaterial = new Material(vec4.fromValues(0, 0, 0, 0), vec4.fromValues(.19, .19, .19, 1.0), vec4.fromValues(.51, .51, .51, 1.0), vec4.fromValues(.51, .51, .51, 1.0), 51.2);
-        mondOrbit.addChild(silberMaterial);
+        mondOrbit.addChild(mondTextur);
+        mondTextur.addChild(silberMaterial);
         silberMaterial.addChild(mond);
         
+        const marsTextur = new Texture(marsImage);
         const poliertesBronzeMaterial = new Material(vec4.fromValues(0, 0, 0, 0), vec4.fromValues(.25, .15, .06, 1.0), vec4.fromValues(.40, .24, .10, 1.0), vec4.fromValues(.77, .46, .20, 1.0), 76.8);
-        marsOrbit.addChild(poliertesBronzeMaterial);
+        marsOrbit.addChild(marsTextur);
+        marsTextur.addChild(poliertesBronzeMaterial);
         poliertesBronzeMaterial.addChild(mars);
 
-        jupiterOrbit.addChild(jupiter);
+        const jupiterTexture = new Texture(jupiterImage);
+        jupiterOrbit.addChild(jupiterTexture);
+        jupiterTexture.addChild(jupiter);
 
-        merkurOrbit.addChild(merkur);
+        const merkurTexture = new Texture(merkurImage);
+        merkurOrbit.addChild(merkurTexture);
+        merkurTexture.addChild(merkur);
 
-        venusOrbit.addChild(venus);
+        const venusTexture = new Texture(venusImage);
+        venusOrbit.addChild(venusTexture);
+        venusTexture.addChild(venus);
 
-        saturnOrbit.addChild(saturn);
+        const saturnTexture = new Texture(saturnImage);
+        saturnOrbit.addChild(saturnTexture);
+        saturnTexture.addChild(saturn);
 
-        uranusOrbit.addChild(uranus);
+        const uranusTexture = new Texture(uranusImage);
+        uranusOrbit.addChild(uranusTexture);
+        uranusTexture.addChild(uranus);
 
-        neptunOrbit.addChild(neptun);
+        const neptunTexture = new Texture(neptunImage);
+        neptunOrbit.addChild(neptunTexture);
+        neptunTexture.addChild(neptun);
 
         this.scenegraph = new Scenegraph(this.root);
     }
